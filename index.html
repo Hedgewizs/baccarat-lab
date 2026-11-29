@@ -876,17 +876,16 @@
 
       <script>
       (function(){
-        var OL = "https://covers.openlibrary.org/b/";
         var TAG = "hedgewiz00-20";
         function amz(q){ return "https://www.amazon.com/s?k=" + encodeURIComponent(q) + "&tag=" + TAG; }
         var BOOKS = [
-          {cover: OL + "isbn/9780123749406-L.jpg", q: "Theory of Gambling and Statistical Logic Epstein",
+          {q: "Theory of Gambling and Statistical Logic Epstein",
            icon: "📖",
            name: {en: "The Theory of Gambling and Statistical Logic", zh: "《賭博理論與統計邏輯》"},
            author: {en: "Richard A. Epstein", zh: "Richard A. Epstein"},
            d: {en: "The textbook. Epstein builds probability theory entirely around casino games \u2014 dice, cards, roulette \u2014 from first principles to advanced analysis. Dense and demanding, but it\u2019s the foundation everything on this site stands on. For readers who want the real math, not the simplified version.",
                zh: "教科書級鉅著。Epstein 完全圍繞賭場遊戲\u2014\u2014骰子、紙牌、輪盤\u2014\u2014從第一原理講到高階分析，建構整套機率論。艱深但紮實，是本站所有內容的真正地基。想學真數學而非簡化版的讀者必讀。"}},
-          {cover: OL + "isbn/9780809045990-L.jpg", q: "Fortune's Formula William Poundstone",
+          {q: "Fortune's Formula William Poundstone",
            icon: "📖",
            name: {en: "Fortune\u2019s Formula", zh: "《Fortune\u2019s Formula》"},
            author: {en: "William Poundstone", zh: "William Poundstone"},
@@ -916,7 +915,7 @@
           var html = "";
           for(var i = 0; i < BOOKS.length; i++){
             var b = BOOKS[i];
-            html += "<div class=\"book-card\"><img src=\"" + b.cover + "\" alt=\"" + pick(b.name) + "\" class=\"book-cover\" loading=\"lazy\"><div class=\"book-info\"><h3>" + b.icon + " " + pick(b.name) + "</h3><p class=\"book-author\">" + pick(b.author) + "</p><p>" + pick(b.d) + "</p><a href=\"" + amz(b.q) + "\" target=\"_blank\" rel=\"nofollow sponsored noopener\">" + btn + " \u2192</a></div></div>";
+            html += "<div class=\"book-card\"><div class=\"book-info\"><h3>" + b.icon + " " + pick(b.name) + "</h3><p class=\"book-author\">" + pick(b.author) + "</p><p>" + pick(b.d) + "</p><a href=\"" + amz(b.q) + "\" target=\"_blank\" rel=\"nofollow sponsored noopener\">" + btn + " \u2192</a></div></div>";
           }
           bg.innerHTML = html;
           var html2 = "";
@@ -1732,12 +1731,12 @@
           <p>The constructive takeaway: if you enjoy the counting craft, Dragon 7 practice (in the Simulator) is a genuinely learnable skill with real, if modest, expected value. Everything else, enjoy as entertainment and price it that way.</p>
           <h4>Sources & further reading</h4>
           <ul class="sources">
-          <li>Wizard of Odds — Baccarat Appendix 2 (side bets & EZ Baccarat): <a href="http://wizardofodds.com/games/baccarat/baccaratapx2.html" target="_blank" rel="noopener">wizardofodds.com/games/baccarat/baccaratapx2.html</a></li>
-          <li>Wizard of Odds — Card Counting the Dragon Bet: <a href="http://wizardofodds.com/baccarat/card-counting-dragon-bet.html" target="_blank" rel="noopener">wizardofodds.com/baccarat/card-counting-dragon-bet.html</a></li>
-          <li>Wizard of Odds — Baccarat Appendix 5 (card counting): <a href="https://wizardofodds.com/baccarat/baccaratapx5.html" target="_blank" rel="noopener">wizardofodds.com/baccarat/baccaratapx5.html</a></li>
-          <li>Discount Gambling — baccarat card counting: <a href="http://discountgambling.net/page/7/" target="_blank" rel="noopener">discountgambling.net/page/7/</a></li>
-          <li>Casino.zone — Advanced Card Counting in Live Baccarat: <a href="https://casino.zone/advanced-card-counting-live-baccarat" target="_blank" rel="noopener">casino.zone/advanced-card-counting-live-baccarat</a></li>
-          <li>Casino.org — Baccarat Side Bets: <a href="http://casino.org/blog/baccarat-side-bets/" target="_blank" rel="noopener">casino.org/blog/baccarat-side-bets/</a></li>
+          <li>Wizard of Odds — Baccarat Appendix 2 (side bets & EZ Baccarat): wizardofodds.com/games/baccarat/baccaratapx2.html</li>
+          <li>Wizard of Odds — Card Counting the Dragon Bet: wizardofodds.com/baccarat/card-counting-dragon-bet.html</li>
+          <li>Wizard of Odds — Baccarat Appendix 5 (card counting): wizardofodds.com/baccarat/baccaratapx5.html</li>
+          <li>Discount Gambling — baccarat card counting: discountgambling.net/page/7/</li>
+          <li>Casino.zone — Advanced Card Counting in Live Baccarat: casino.zone/advanced-card-counting-live-baccarat</li>
+          <li>Casino.org — Baccarat Side Bets: casino.org/blog/baccarat-side-bets/</li>
           </ul>`,
           zh: `<div class="kicker">總結</div><h3>結論</h3>
           <table class="data"><tr><th>注別</th><th class="num">賠率</th><th class="num">莊家優勢</th><th>可算牌？</th></tr>
@@ -1755,12 +1754,12 @@
           <p>建設性的結論：如果你享受算牌這門手藝，龍七練習（在模擬器裡）是真正學得會、且帶有真實（雖不高）的期望值的技能。其他的，就當娛樂，並用娛樂的價格看待。</p>
           <h4>來源與延伸閱讀</h4>
           <ul class="sources">
-          <li>Wizard of Odds——百家樂附錄 2（邊注與 EZ 百家樂）：<a href="http://wizardofodds.com/games/baccarat/baccaratapx2.html" target="_blank" rel="noopener">wizardofodds.com/games/baccarat/baccaratapx2.html</a></li>
-          <li>Wizard of Odds——龍七算牌：<a href="http://wizardofodds.com/baccarat/card-counting-dragon-bet.html" target="_blank" rel="noopener">wizardofodds.com/baccarat/card-counting-dragon-bet.html</a></li>
-          <li>Wizard of Odds——百家樂附錄 5（算牌）：<a href="https://wizardofodds.com/baccarat/baccaratapx5.html" target="_blank" rel="noopener">wizardofodds.com/baccarat/baccaratapx5.html</a></li>
-          <li>Discount Gambling——百家樂算牌：<a href="http://discountgambling.net/page/7/" target="_blank" rel="noopener">discountgambling.net/page/7/</a></li>
-          <li>Casino.zone——真人百家樂進階算牌：<a href="https://casino.zone/advanced-card-counting-live-baccarat" target="_blank" rel="noopener">casino.zone/advanced-card-counting-live-baccarat</a></li>
-          <li>Casino.org——百家樂邊注：<a href="http://casino.org/blog/baccarat-side-bets/" target="_blank" rel="noopener">casino.org/blog/baccarat-side-bets/</a></li>
+          <li>Wizard of Odds——百家樂附錄 2（邊注與 EZ 百家樂）：wizardofodds.com/games/baccarat/baccaratapx2.html</li>
+          <li>Wizard of Odds——龍七算牌：wizardofodds.com/baccarat/card-counting-dragon-bet.html</li>
+          <li>Wizard of Odds——百家樂附錄 5（算牌）：wizardofodds.com/baccarat/baccaratapx5.html</li>
+          <li>Discount Gambling——百家樂算牌：discountgambling.net/page/7/</li>
+          <li>Casino.zone——真人百家樂進階算牌：casino.zone/advanced-card-counting-live-baccarat</li>
+          <li>Casino.org——百家樂邊注：casino.org/blog/baccarat-side-bets/</li>
           </ul>`
         }
       ];
