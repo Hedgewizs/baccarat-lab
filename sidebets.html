@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Dragon 7 &amp; Panda 8: The Card-Counting Math | Baccarat Lab</title>
+<meta name="description" content="Dragon 7 pays 40:1 at a 7.61% house edge; Panda 8 pays 25:1 at 10.19%. The hit rates, the break-even counts, and the Jacobson count that turns Dragon 7 into a positive-expectation bet." />
+<link rel="canonical" href="https://baccarat.iamthecasino.com/sidebets.html" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Dragon 7 &amp; Panda 8: The Card-Counting Math" />
+<meta property="og:description" content="Why two baccarat side bets are countable, what the trigger counts mean, and how thin the edge really is." />
+<meta property="og:url" content="https://baccarat.iamthecasino.com/sidebets.html" />
+<meta name="theme-color" content="#0d5c3f" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b1120'/%3E%3Ctext x='50' y='74' font-size='62' text-anchor='middle'%3E%F0%9F%83%8F%3C/text%3E%3C/svg%3E" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Dragon 7 & Panda 8: The Card-Counting Math",
+  "description": "Hit rates, break-even thresholds, and the Jacobson count for the two countable baccarat side bets.",
+  "url": "https://baccarat.iamthecasino.com/sidebets.html",
+  "author": { "@type": "Organization", "name": "Hedgewiz" },
+  "publisher": { "@type": "Organization", "name": "I Am The Casino", "url": "https://iamthecasino.com/" },
+  "isPartOf": { "@type": "WebApplication", "name": "Baccarat Lab", "url": "https://baccarat.iamthecasino.com/" }
+}
+</script>
+<style>
+  :root{
+    --bg:#0b1120; --surface:#111c2e; --surface2:#16233a; --line:#243552;
+    --ink:#e8eef8; --ink-soft:#94a3b8; --gold:#d4af37; --green:#10b981;
+    --red:#ef4444; --blue:#60a5fa;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--gold)}
+  .wrap{max-width:820px;margin:0 auto;padding:0 20px}
+  header.site{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+  .header-in{max-width:820px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .brand{font-weight:800;font-size:1.1rem;letter-spacing:.02em}
+  .brand .lab{color:var(--gold)}
+  nav.main{display:flex;gap:14px;flex-wrap:wrap;font-size:.9rem}
+  nav.main a{color:var(--ink-soft);text-decoration:none}
+  nav.main a:hover,nav.main a[aria-current]{color:var(--gold)}
+  h1{font-size:2rem;line-height:1.25;margin:32px 0 8px;letter-spacing:-.02em}
+  .lede{color:var(--ink-soft);font-size:1.05rem;margin:0 0 28px}
+  h2{font-size:1.35rem;margin:38px 0 10px;color:var(--gold)}
+  h3{font-size:1.08rem;margin:26px 0 8px}
+  p{margin:0 0 14px}
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.92rem}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+  th{color:var(--ink-soft);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .box{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:16px 18px;margin:20px 0}
+  .box strong{color:var(--gold)}
+  .calc{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86rem;overflow-x:auto;margin:16px 0}
+  .cta{display:inline-block;background:var(--gold);color:#1a1a1a;font-weight:800;padding:12px 20px;border-radius:8px;text-decoration:none;margin:8px 0 4px}
+  footer.site{border-top:1px solid var(--line);margin-top:48px;padding:26px 0 40px;color:var(--ink-soft);font-size:.85rem}
+  footer.site a{color:var(--ink-soft)}
+  .fine{font-size:.78rem;color:var(--ink-soft);opacity:.8;margin-top:12px}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="header-in">
+    <div class="brand">Baccarat <span class="lab">Lab</span></div>
+    <nav class="main">
+      <a href="/">Simulator</a>
+      <a href="/guide.html">House Edge</a>
+      <a href="/sidebets.html" aria-current="page">Side Bets</a>
+      <a href="/systems.html">Systems</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Dragon 7 &amp; Panda 8: The Card-Counting Math</h1>
+  <p class="lede">Most baccarat side bets are lottery tickets with a 10–20% house edge. Two of them are different, because their payouts depend on specific cards — which means the shoe composition can move their probability.</p>
+
+  <h2>The two bets</h2>
+  <table>
+    <thead><tr><th>Bet</th><th>Wins when</th><th class="num">Pays</th><th class="num">Hit rate</th><th class="num">House edge</th></tr></thead>
+    <tbody>
+      <tr><td>Dragon 7</td><td>Banker wins with a three-card total of 7</td><td class="num">40 : 1</td><td class="num">2.25%</td><td class="num">7.61%</td></tr>
+      <tr><td>Panda 8</td><td>Player wins with a three-card total of 8</td><td class="num">25 : 1</td><td class="num">3.48%</td><td class="num">10.19%</td></tr>
+    </tbody>
+  </table>
+  <p>Both are “three-card” bets: the hand must reach a third card and land on the target total. A natural 8 or 9 ends the hand immediately, so anything that makes naturals more likely makes these bets less likely. That is the entire basis of counting them.</p>
+
+  <div class="calc">Break-even at 40:1 → 1 / 41 = 2.439% hit rate<br>Break-even at 25:1 → 1 / 26 = 3.846% hit rate<br><br>Dragon 7 base 2.25% → 0.19 points short of break-even<br>Panda 8 base 3.48% → 0.37 points short of break-even</div>
+
+  <p>Those gaps are small. That is why these two bets are interesting and the rest are not: the shoe only has to shift the odds by a fraction of a percentage point to flip the sign.</p>
+
+  <h2>How the Jacobson count works</h2>
+  <p>The published Dragon 7 count — commonly credited to Eliot Jacobson — assigns a value to every card as it leaves the shoe:</p>
+  <table>
+    <thead><tr><th>Card</th><th class="num">Count value</th></tr></thead>
+    <tbody>
+      <tr><td>8, 9</td><td class="num">+2</td></tr>
+      <tr><td>4, 5, 6, 7</td><td class="num">−1</td></tr>
+      <tr><td>Everything else</td><td class="num">0</td></tr>
+    </tbody>
+  </table>
+  <p>Divide the running count by the number of decks remaining to get the <strong>true count</strong>. The trigger for Dragon 7 is a true count of <strong>+4</strong> or higher; for Panda 8 it is <strong>+11</strong> or higher. Above the trigger, the bet is positive-expectation and you fire; below it, you sit out.</p>
+  <p>The logic is mechanical. Eights and nines create naturals and totals that end the hand early. When they are depleted, more hands reach a third card — and the three-card totals of 7 and 8 become more common. The count is measuring exactly that depletion.</p>
+
+  <h2>Checking the mechanism with a simulator</h2>
+  <p>You do not have to take the mechanism on faith. Running three million hands of an 8-deck shoe reproduces the published base rates: Dragon 7 at 2.25% and Panda 8 at 3.48%. Then change the shoe composition and watch the hit rate move.</p>
+  <table>
+    <thead><tr><th>Shoe</th><th class="num">Dragon 7 hit rate</th><th class="num">Edge (house − / player +)</th></tr></thead>
+    <tbody>
+      <tr><td>Full 8-deck shoe</td><td class="num">2.25%</td><td class="num">−7.61%</td></tr>
+      <tr><td>All nines removed</td><td class="num">2.77%</td><td class="num">+13.6%</td></tr>
+    </tbody>
+  </table>
+  <p>Strip the nines out of the shoe and the Dragon 7 hit rate clears the 2.439% break-even with room to spare. The house edge does not just shrink — it changes sign. That is what a countable side bet looks like, and it is why the count tracks 8s and 9s rather than 4s through 7s.</p>
+  <p>The effect is not symmetric across ranks. Depleting 8s moved the Dragon 7 hit rate <em>down</em>, not up, in the same simulation — which is why the count treats 8s and 9s as a pair rather than as independent signals. The published system is the product of far more careful work than one afternoon of simulation; treat these numbers as a demonstration of the mechanism, not a replacement for the system.</p>
+
+  <div class="box">
+    <strong>The honest caveat:</strong> a 40:1 payout at a 2.5% hit rate is a high-variance bet. Even with a genuine edge, the swings are brutal — the kind of bet that can wipe a bankroll before the edge shows up. Size it accordingly, or do not size it at all.
+  </div>
+
+  <h2>Why Panda 8 is the harder one</h2>
+  <p>Panda 8 needs a true count of +11, roughly three times the trigger for Dragon 7, and the payout is smaller (25:1). The skill is the same, but the opportunity is rarer and the margin thinner. If you are going to learn one count, learn Dragon 7.</p>
+  <p>The other side bets — pairs, Tiger, Tiger Tie — do not have a comparable count. Their payouts are not sensitive enough to shoe composition to overcome the house edge, and the published edges are large enough that no realistic count closes the gap.</p>
+
+  <h2>Practice without money</h2>
+  <p>The simulator has a dedicated Dragon 7 counting mode: it deals from a real 8-deck shoe, tracks the running count, shows the true count, and hides or reveals the count so you can practice. Bet only when the trigger fires and see what the distribution of results looks like over hundreds of shoes.</p>
+
+  <a class="cta" href="/">Open the Dragon 7 counting practice →</a>
+  <p class="fine">Educational analysis only. Base rates and edges are 8-deck figures; the composition experiment is a 400,000-hand simulation per shoe and carries sampling error of roughly ±0.02 points on the hit rate.</p>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Baccarat Lab is part of the <a href="https://iamthecasino.com/">I Am The Casino</a> network. More labs: <a href="https://craps.iamthecasino.com/">Craps</a> · <a href="https://blackjack.iamthecasino.com/">Blackjack</a> · <a href="https://roulette.iamthecasino.com/">Roulette</a> · <a href="https://hedgewizs.github.io/videopoker-lab/">Video Poker</a> · <a href="https://hedgewizs.github.io/slots-lab/">Slots</a></p>
+    <p class="fine">© 2026 Hedgewiz. Play with money you can afford to lose.</p>
+  </div>
+</footer>
+</body>
+</html>

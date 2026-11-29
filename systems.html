@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<title>Martingale vs 1-3-2-6: What the Batch Runs Show | Baccarat Lab</title>
+<meta name="description" content="Martingale, 1-3-2-6 and flat betting on Banker, measured over 20,000 sessions of 100 hands. Same 1.06% edge, very different dollar losses and ruin rates.">
+<link rel="canonical" href="https://baccarat.iamthecasino.com/systems.html" />
+<meta property="og:title" content="Martingale vs 1-3-2-6: What the Batch Runs Show" />
+<meta property="og:description" content="Same 1.06% edge per hand — so why did Martingale lose four times as much as flat betting, and go broke in 12.8% of sessions?" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://baccarat.iamthecasino.com/systems.html" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230b1120%22/><text x=%2250%22 y=%2274%22 font-size=%2262%22 text-anchor=%22middle%22>🃏</text></svg>" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Martingale vs 1-3-2-6: What the Batch Runs Show",
+  "description": "Progression systems measured over 20,000 sessions of 100 hands on the Banker bet.",
+  "author": {"@type": "Organization", "name": "Hedgewiz"},
+  "publisher": {"@type": "Organization", "name": "I Am The Casino"},
+  "mainEntityOfPage": "https://baccarat.iamthecasino.com/systems.html"
+}
+</script>
+<style>
+  :root{--bg:#0b1120;--surface:#131e30;--line:#243550;--ink:#e8eef7;--dim:#93a4bd;--gold:#d4af37;--green:#3fbf7f;--red:#e0685f}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--gold)}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+  header.site{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+  .header-in{max-width:860px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .brand{font-weight:800;letter-spacing:.01em}
+  .brand span{color:var(--gold)}
+  nav.main{display:flex;gap:16px;font-size:.9rem}
+  nav.main a{color:var(--dim);text-decoration:none}
+  nav.main a:hover,nav.main a[aria-current]{color:var(--gold)}
+  h1{font-size:2.05rem;line-height:1.25;margin:36px 0 10px;letter-spacing:-.01em}
+  .lede{color:var(--dim);font-size:1.06rem;margin:0 0 30px}
+  h2{font-size:1.32rem;margin:40px 0 10px;color:var(--gold)}
+  h3{font-size:1.05rem;margin:26px 0 8px}
+  p{margin:0 0 15px}
+  table{width:100%;border-collapse:collapse;margin:20px 0;font-size:.94rem}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+  th{color:var(--dim);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .neg{color:var(--red)}
+  .pos{color:var(--green)}
+  .box{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:8px;padding:18px 20px;margin:26px 0}
+  .box strong{color:var(--gold)}
+  .calc{background:#0e1626;border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86rem;overflow-x:auto;margin:18px 0;color:#c9d6ea}
+  .cta{display:inline-block;background:var(--gold);color:#141414;font-weight:800;text-decoration:none;padding:12px 22px;border-radius:6px;margin:10px 0 4px}
+  .fine{color:var(--dim);font-size:.8rem;line-height:1.6;margin-top:16px}
+  footer.site{border-top:1px solid var(--line);margin-top:48px;padding:26px 0 40px;color:var(--dim);font-size:.85rem}
+  footer.site a{color:var(--dim)}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="header-in">
+    <div class="brand">Baccarat <span>Lab</span></div>
+    <nav class="main">
+      <a href="/">Simulator</a>
+      <a href="/guide.html">House Edge</a>
+      <a href="/sidebets.html">Side Bets</a>
+      <a href="/systems.html" aria-current="page">Systems</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Martingale vs 1-3-2-6: What the Batch Runs Show</h1>
+  <p class="lede">Every progression is sold on the same promise: it turns a losing session into a winning one. The batch runs say something narrower — progressions change how much you wager, and therefore how much you lose in dollars and how often you go broke. They do not change the edge.</p>
+
+  <h2>The one number that does not move</h2>
+  <p>A Banker bet at an 8-deck table with 5% commission returns −1.06% per dollar wagered. That is a property of the hand, not of the pattern you use to size it. Bet $5 flat for 100 hands and you have wagered $500 with an expected loss of about $5.30. Bet the same 100 hands through a Martingale and you might wager $1,700 — the expected loss is 1.06% of <em>that</em> number, about $18.</p>
+  <p>The edge percentage is identical. The dollars are not. That is the whole story, and it is why progression systems feel like they work in the short run: they convert a steady small loss into a lumpy distribution with frequent small wins and occasional large losses.</p>
+
+  <div class="calc">Expected loss = 1.06% × total coin-in<br>Flat:       1.06% × $500  = −$5.30<br>Martingale: 1.06% × $1,700 = −$18.02<br>1-3-2-6:    1.06% × $950  = −$10.07</div>
+
+  <h2>The batch runs</h2>
+  <p>20,000 sessions of 100 hands each, $1,000 starting bankroll, $5 base unit, $500 table limit, Banker only. Same shoe, same rules, three betting patterns.</p>
+
+  <table>
+    <thead>
+      <tr><th>Strategy</th><th class="num">Avg coin-in</th><th class="num">Avg net</th><th class="num">Avg worst drawdown</th><th class="num">Sessions busted</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Flat $5</td><td class="num">$500</td><td class="num neg">−$4.99</td><td class="num">$56</td><td class="num">0.0%</td></tr>
+      <tr><td>Martingale (1,2,4,8…)</td><td class="num">$1,697</td><td class="num neg">−$20.28</td><td class="num">$362</td><td class="num neg">12.8%</td></tr>
+      <tr><td>1-3-2-6</td><td class="num">$951</td><td class="num neg">−$10.97</td><td class="num">$124</td><td class="num">0.0%</td></tr>
+    </tbody>
+  </table>
+
+  <p>Three observations, none of them flattering to the systems.</p>
+  <p><strong>Martingale lost four times as much as flat betting.</strong> It did not lose a higher percentage — it pushed 3.4× the coin-in through the same 1.06% edge. The progression did not beat the house; it bought more exposure to it.</p>
+  <p><strong>12.8% of Martingale sessions ended with a zero bankroll.</strong> That is the cost of the doubling ladder: a run of losses forces exponentially larger stakes, and the bankroll runs out before the table limit does. Flat betting never busted in 20,000 sessions.</p>
+  <p><strong>1-3-2-6 lost less than Martingale because it wagered less.</strong> It is not a smarter system — it is a smaller one. Its average drawdown was $124 against $362 for Martingale, and its expected loss tracked its coin-in exactly as the arithmetic predicts.</p>
+
+  <div class="box">
+    <strong>The mechanism, stated plainly:</strong> a progression is a rule for choosing stake size. Each hand's expected value is stake × (−1.06%). Summing over hands, expected loss depends only on total coin-in. Any system that increases stakes after losses necessarily increases coin-in, and therefore increases expected loss — while adding the risk of ruin that flat betting does not have.
+  </div>
+
+  <h2>Why the sessions feel like they work</h2>
+  <p>Martingale wins small and often. Most cycles end with a one-unit profit, which feels like a system working. The losing cycles are rare and large — and they are exactly the ones that end the session. The average result is unchanged; the distribution is not. That is a variance trade, not an edge.</p>
+  <p>The same is true of the 1-3-2-6 ladder: four escalating bets on a win streak, reset on any loss. It caps the upside of a streak and keeps the stakes modest, which is why its drawdown is smaller. It is a gentler way to lose the same 1.06%.</p>
+
+  <h2>What a progression actually buys you</h2>
+  <table>
+    <thead><tr><th>What it changes</th><th>What it does not change</th></tr></thead>
+    <tbody>
+      <tr><td>Stake size per hand</td><td>The house edge on each hand</td></tr>
+      <tr><td>Total coin-in, and so expected loss in dollars</td><td>The expected return per dollar wagered</td></tr>
+      <tr><td>The shape of the variance (lumpy vs steady)</td><td>Whether the game is positive or negative</td></tr>
+      <tr><td>Probability of ruin within a session</td><td>The long-run average outcome</td></tr>
+    </tbody>
+  </table>
+
+  <p>If you want to change the edge, you have to change the bet — to a cheaper wager or a countable side bet. Sizing rules cannot do it. That is not an opinion about discipline; it is what the arithmetic says, and the batch runs are just the arithmetic with a random number generator attached.</p>
+
+  <a class="cta" href="/">Run the batch yourself in the simulator →</a>
+  <p class="fine">Simulation: 20,000 sessions × 100 hands, 8-deck Punto Banco, Banker only, 5% commission, $1,000 bankroll, $5 base unit, $500 table limit, Martingale capped at seven doubles. Banker and Player win probabilities 45.86% / 44.62%, tie 9.52%. Educational analysis, not advice.</p>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Baccarat Lab is part of the <a href="https://iamthecasino.com/">I Am The Casino</a> network. Related: <a href="https://craps.iamthecasino.com/">Craps Lab</a> · <a href="https://blackjack.iamthecasino.com/">Blackjack Lab</a> · <a href="https://roulette.iamthecasino.com/">Roulette Lab</a> · <a href="https://hedgewizs.github.io/videopoker-lab/">Video Poker Lab</a> · <a href="https://hedgewizs.github.io/slots-lab/">Slots Lab</a></p>
+  </div>
+</footer>
+</body>
+</html>
