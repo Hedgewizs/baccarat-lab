@@ -254,11 +254,6 @@
       .cell.mark-b { border: 2px solid var(--blue); background: rgba(36,86,166,.35); }
       .cell.solid-r { background: var(--red); border: 2px solid var(--red); }
       .cell.solid-b { background: var(--blue); border: 2px solid var(--blue); }
-      .cell .tie-n {
-        position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-        font-size: 10px; font-weight: 800; color: var(--tie);
-        text-shadow: 0 0 3px var(--surface), 0 0 3px var(--surface);
-      }
       .cell .pair-dot {
         position: absolute; width: 6px; height: 6px; border-radius: 50%;
       }
@@ -319,6 +314,148 @@
         .side-bet-grid button { flex: 1 1 46%; font-size: 14px; padding: 10px 6px; }
       }
     
+      /* ---------- Phase 7A: five-road scoreboard + felt ---------- */
+      .sim-controls-panel { padding: 16px 18px; }
+      .sim-controls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 0 14px; align-items: end; }
+      .sim-controls-grid .field { margin: 0 0 10px; }
+      .sim-controls-actions { margin-top: 2px; }
+      .scoreboard-panel { padding: 14px 16px 16px; }
+      .scoreboard-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 10px; }
+      .scoreboard-head h3 { margin: 0; }
+      .scoreboard-note { font-size: 12.5px; color: var(--ink-soft); }
+      .roads-top { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 12px; }
+      .road-box { position: relative; min-width: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface2); padding: 9px 10px 10px; }
+      .road-box h4 { margin: 0 0 7px; font-size: 13px; font-weight: 700; color: var(--ink-soft); letter-spacing: .2px; }
+      .road-scroll { overflow-x: auto; overflow-y: hidden; padding-bottom: 2px; scrollbar-width: thin; }
+      .road-grid { --cell: 18px; display: grid; gap: 2px; width: max-content; min-height: calc(var(--cell) * 6 + 10px); }
+      .road-grid .cell { width: var(--cell); height: var(--cell); }
+      .road-grid .cell.empty { border: 1px dashed var(--line); border-radius: 3px; opacity: .55; }
+      .road-box[data-zero="1"]::after {
+        content: attr(data-zero-label);
+        position: absolute; left: 10px; right: 10px; top: 44px;
+        text-align: center; font-size: 12px; color: var(--ink-soft);
+        pointer-events: none;
+      }
+      .derived-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+      .ask-strip { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; padding-top: 7px; border-top: 1px dashed var(--line); }
+      .ask-chip { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--line); border-radius: 999px; padding: 2px 7px; font-size: 11px; color: var(--ink-soft); background: var(--surface); white-space: nowrap; }
+      .ask-mark { display: inline-block; width: 10px; height: 10px; flex: none; }
+      .ask-mark.hollow { border: 2px solid currentColor; border-radius: 50%; background: transparent; }
+      .ask-mark.solid { border-radius: 50%; background: currentColor; }
+      .ask-mark.slash { width: 11px; height: 3px; border-radius: 2px; background: currentColor; transform: rotate(-42deg); }
+      .ask-mark.red { color: var(--red); }
+      .ask-mark.blue { color: var(--blue); }
+      .ask-mark.none { color: var(--ink-soft); opacity: .5; }
+      .cell.mark-r { background: transparent; }
+      .cell.mark-b { background: transparent; }
+      .cell.slash-r, .cell.slash-b { border: 0; border-radius: 0; background: transparent; }
+      .cell.slash-r::before, .cell.slash-b::before {
+        content: ""; position: absolute; left: 2px; right: 2px; top: 50%; height: 3px;
+        border-radius: 2px; transform: translateY(-50%) rotate(-42deg); background: var(--red);
+      }
+      .cell.slash-b::before { background: var(--blue); }
+      .cell .tie-slash { position: absolute; left: 2px; right: 2px; top: 50%; height: 2px; border-radius: 2px; background: var(--tie); transform: translateY(-50%) rotate(-42deg); }
+      .cell.tie-open { border: 1px dashed var(--tie); }
+      .cell .tie-open-badge {
+        position: absolute; left: -3px; top: -4px; min-width: 8px; height: 8px; padding: 0 1px;
+        border-radius: 999px; background: var(--tie); color: #fff; font-size: 7px; font-weight: 800;
+        line-height: 8px; text-align: center;
+      }
+      .cell .tie-n { position: absolute; right: -4px; top: -7px; font-size: 9px; font-weight: 800; color: var(--tie); background: var(--surface2); border-radius: 999px; padding: 0 2px; line-height: 1.2; }
+      .cell .nat-dot { position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 1px var(--surface2); }
+      .cell .pair-corner { position: absolute; width: 4px; height: 4px; border-radius: 50%; }
+      .cell .pair-corner.b { left: 1px; top: 1px; background: var(--red); }
+      .cell .pair-corner.p { right: 1px; bottom: 1px; background: var(--blue); }
+      .felt-panel { padding: 12px; }
+      .felt {
+        position: relative; overflow: hidden; border: 2px solid var(--gold-bright); border-radius: 16px;
+        background: radial-gradient(ellipse at 50% 0%, #177a55 0%, #0b5c3f 42%, #073b28 100%);
+        color: #f8f1dc; padding: 14px; box-shadow: inset 0 0 32px rgba(0,0,0,.28), var(--shadow);
+      }
+      .felt::before { content: ""; position: absolute; inset: 7px; border: 1px solid rgba(212,175,55,.42); border-radius: 11px; pointer-events: none; }
+      .felt-head { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; margin: 0 2px 11px; }
+      .felt-title { font-family: Palatino, Georgia, serif; font-size: 18px; font-weight: 700; letter-spacing: .4px; color: #fff6d8; }
+      .felt-sub { font-size: 11.5px; color: #cfe3d2; }
+      .felt-grid { position: relative; display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: repeat(3, minmax(54px, auto)); gap: 8px; }
+      .bet-spot {
+        position: relative; min-width: 0; border: 1px solid rgba(255,248,220,.34); border-radius: 9px;
+        background: rgba(255,255,255,.045); color: #f8f1dc; padding: 7px 8px; cursor: pointer;
+        font: inherit; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+        transition: background .15s ease, border-color .15s ease, transform .1s ease;
+      }
+      .bet-spot:hover { background: rgba(255,255,255,.11); border-color: var(--gold-bright); }
+      .bet-spot:active { transform: translateY(1px); }
+      .bet-spot:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+      .bet-spot .spot-label { font-size: 13px; font-weight: 700; letter-spacing: .25px; line-height: 1.15; }
+      .bet-spot .spot-odds { font-size: 10.5px; color: #cfe3d2; }
+      .bet-spot .spot-chips { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px; min-height: 8px; margin-top: 2px; }
+      .bet-spot .chip-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--gold-bright); border: 1px solid rgba(0,0,0,.28); box-shadow: inset 0 1px 0 rgba(255,255,255,.45); }
+      .bet-spot .chip-amt { font-size: 11px; font-weight: 800; color: #fff3c4; margin-left: 2px; }
+      .bet-spot.has-bet { background: rgba(212,175,55,.18); border-color: rgba(227,198,90,.9); }
+      .bet-spot.is-locked { opacity: .55; cursor: not-allowed; }
+      .bet-spot.player { grid-column: 1; grid-row: 1 / span 2; }
+      .bet-spot.banker { grid-column: 3; grid-row: 1 / span 2; }
+      .bet-spot.tie { grid-column: 2; grid-row: 1; }
+      .bet-spot.pair-p { grid-column: 2; grid-row: 2; }
+      .bet-spot.dragon7 { grid-column: 1; grid-row: 3; }
+      .bet-spot.pair-b { grid-column: 2; grid-row: 3; }
+      .bet-spot.panda8 { grid-column: 3; grid-row: 3; }
+      .felt-result { position: relative; margin-top: 10px; padding: 7px 10px; border: 1px solid rgba(255,248,220,.22); border-radius: 8px; background: rgba(0,0,0,.18); font-size: 13px; min-height: 22px; color: #f1e8c9; }
+      .felt-result .win { color: #9ee8b6; font-weight: 700; }
+      .felt-result .lose { color: #ffb3a8; font-weight: 700; }
+      .felt-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+      .chip-rack { display: flex; flex-wrap: wrap; gap: 6px; }
+      .chip-btn { min-width: 44px; min-height: 40px; padding: 0 10px; border-radius: 999px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); font-weight: 800; font-size: 13px; cursor: pointer; }
+      .chip-btn.on { border-color: var(--gold); background: var(--gold-bright); color: #231a00; }
+      .chip-btn:focus-visible { outline: 2px solid var(--felt); outline-offset: 2px; }
+      .felt-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+      .felt-actions .btn { min-height: 40px; }
+      .lens { padding: 0; overflow: hidden; }
+      .lens summary { list-style: none; cursor: pointer; padding: 13px 16px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-weight: 700; font-size: 16px; }
+      .lens summary::-webkit-details-marker { display: none; }
+      .lens summary::before { content: "▸"; color: var(--gold); font-size: 13px; }
+      .lens[open] summary::before { content: "▾"; }
+      .lens summary .lens-sub { font-weight: 400; font-size: 12.5px; color: var(--ink-soft); }
+      .lens-body { border-top: 1px solid var(--line); padding: 14px 16px 16px; }
+      .lens-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-bottom: 12px; }
+      .lens-tile { border: 1px solid var(--line); border-radius: 9px; background: var(--surface2); padding: 8px 10px; }
+      .lens-tile .k { display: block; font-size: 11.5px; color: var(--ink-soft); }
+      .lens-tile .v { display: block; font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+      .lens-tile .s { display: block; font-size: 11px; color: var(--ink-soft); }
+      .lens-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+      .lens-card { border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px; background: var(--surface); }
+      .lens-card h4 { margin: 0 0 6px; font-size: 14px; }
+      .lens-card p { margin: 0 0 6px; font-size: 12.5px; color: var(--ink-soft); line-height: 1.45; }
+      .lens-card .num { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--ink); }
+      .lens-note { margin: 12px 0 0; font-size: 12px; color: var(--ink-soft); line-height: 1.5; }
+      .sim-lower { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 0 14px; }
+      .sim-lower .panel { min-width: 0; }
+      .sim-lower .panel.wide { grid-column: 1 / -1; }
+      @media (max-width: 860px) {
+        .roads-top { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 560px) {
+        .derived-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+        .derived-strip .road-box { padding: 7px 7px 8px; }
+        .derived-strip .road-box h4 { font-size: 11.5px; }
+        .derived-strip .ask-strip { gap: 4px; }
+        .derived-strip .ask-chip { font-size: 10px; padding: 1px 5px; }
+      }
+      @media (max-width: 560px) {
+        .felt-grid { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(5, minmax(52px, auto)); }
+        .bet-spot.player { grid-column: 1; grid-row: 1 / span 2; }
+        .bet-spot.banker { grid-column: 2; grid-row: 1 / span 2; }
+        .bet-spot.tie { grid-column: 1; grid-row: 3; }
+        .bet-spot.pair-p { grid-column: 2; grid-row: 3; }
+        .bet-spot.dragon7 { grid-column: 1; grid-row: 4; }
+        .bet-spot.pair-b { grid-column: 2; grid-row: 4; }
+        .bet-spot.panda8 { grid-column: 1 / -1; grid-row: 5; }
+        .felt-actions { width: 100%; }
+        .felt-actions .btn { flex: 1 1 auto; }
+        .chip-btn { min-width: 42px; }
+        .road-grid { --cell: 17px; }
+      }
+
       .book-card{display:flex;gap:22px;align-items:flex-start;background:rgba(255,255,255,.04);border:1px solid rgba(212,175,55,.25);border-radius:14px;padding:22px;margin-bottom:18px}
       .book-cover{width:130px;flex-shrink:0;border-radius:8px;box-shadow:0 3px 10px rgba(0,0,0,.4)}
       .book-info{flex:1;min-width:0}
@@ -425,210 +562,298 @@
         <h2 class="section-title" data-i="simTitle"></h2>
         <p class="section-lede" data-i="simLede"></p>
         <div class="honest" style="margin:0 0 14px" data-i="simNote"></div>
-        <div class="sim-grid">
-          <div>
-            <div class="panel">
-              <h3 data-i="controlsT"></h3>
-              <div class="field">
-                <label for="sel-method" data-i="fMethod"></label>
-                <select id="sel-method">
-                  <option value="manual" data-i="mManual"></option>
-                  <option value="follow" data-i="mFollow"></option>
-                  <option value="threebead" data-i="mThree"></option>
-                  <option value="bothdir" data-i="mBoth"></option>
-                  <option value="virtual" data-i="mVirtual"></option>
-                  <option value="banker" data-i="mBanker"></option>
-                  <option value="sideonly" data-i="mSideOnly"></option>
-                </select>
-                <div class="manual-bets" id="manual-bets">
-                  <button type="button" class="btn ghost" id="mb-b"></button>
-                  <button type="button" class="btn ghost" id="mb-p"></button>
-                </div>
-                <div id="sidebet-wrap" style="display:none">
-                  <div class="field">
-                    <label data-i="fSide"></label>
-                    <div class="side-bet-grid" id="side-bet-grid"></div>
-                  </div>
-                  <div class="field">
-                    <label for="in-sideunit" data-i="fSideUnit"></label>
-                    <input type="number" id="in-sideunit" value="25" min="1" step="1" />
-                  </div>
-                </div>
-              </div>
-              <div class="field">
-                <label for="sel-prog" data-i="fProg"></label>
-                <select id="sel-prog">
-                  <option value="flat" data-i="pFlat"></option>
-                  <option value="martingale" data-i="pMart"></option>
-                  <option value="ladder137" data-i="p137"></option>
-                  <option value="paroli" data-i="pParoli"></option>
-                  <option value="fibonacci" data-i="pFib"></option>
-                  <option value="staircase" data-i="pStair"></option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="in-bankroll" data-i="fBankroll"></label>
-                <input type="number" id="in-bankroll" value="10000" min="100" step="100" />
-              </div>
-              <div class="field">
-                <label for="in-unit" data-i="fUnit"></label>
-                <input type="number" id="in-unit" value="100" min="0" step="1" />
-              </div>
-              <div class="field">
-                <label for="sel-speed" data-i="fSpeed"></label>
-                <select id="sel-speed">
-                  <option value="900" data-i="sSlow"></option>
-                  <option value="350" selected data-i="sMed"></option>
-                  <option value="90" data-i="sFast"></option>
-                </select>
-              </div>
-              <div class="btnrow">
-                <button type="button" class="btn gold" id="btn-deal"></button>
-                <button type="button" class="btn" id="btn-play"></button>
-              </div>
-              <div class="btnrow" style="margin-top:8px">
-                <button type="button" class="btn ghost" id="btn-newshoe"></button>
-                <button type="button" class="btn ghost" id="btn-reset"></button>
-              </div>
-            </div>
 
-            <div class="panel" id="so-panel" style="display:none">
-              <h3 data-i="soTitle"></h3>
-              <p style="font-size:13.5px; color:var(--ink-soft); margin:0 0 10px" data-i="soLede"></p>
-              <div class="field">
-                <label data-i="soBetSel"></label>
-                <div id="so-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px"></div>
-                <div style="font-size:12.5px;color:var(--ink-soft);margin-top:6px" data-i="soFlatNote"></div>
-              </div>
-              <div class="field">
-                <label for="in-sounit" data-i="soUnit"></label>
-                <input type="number" id="in-sounit" value="25" min="1" step="1" />
-              </div>
-              <div class="field">
-                <label style="display:flex; align-items:center; gap:8px; font-size:14px; font-weight:600; color:var(--ink)">
-                  <input type="checkbox" id="ck-soramp" /> <span data-i="soRamp"></span>
-                </label>
-                <div style="font-size:12.5px; color:var(--ink-soft); margin-top:4px" data-i="soRampHelp"></div>
-              </div>
-              <div class="field" id="so-maxwrap" style="display:none">
-                <label for="in-somax" data-i="soMaxU"></label>
-                <input type="number" id="in-somax" value="4" min="1" max="12" step="1" />
-              </div>
-              <canvas class="chart" id="so-chart" height="150" style="margin-top:6px"></canvas>
-              <table class="stats-table" style="margin-top:8px">
-                <tr><td data-i="soBets"></td><td class="v" id="so-bets">0</td></tr>
-                <tr><td data-i="soWL"></td><td class="v" id="so-wl">0 / 0</td></tr>
-                <tr><td data-i="soPL"></td><td class="v" id="so-pl">–</td></tr>
-                <tr><td data-i="soTrig"></td><td class="v" id="so-trig">0</td></tr>
-                <tr><td data-i="soTC"></td><td class="v" id="so-tc">–</td></tr>
-              </table>
+        <!-- Shoe desk: all existing simulation controls stay here -->
+        <div class="panel sim-controls-panel">
+          <h3 data-i="controlsT"></h3>
+          <div class="sim-controls-grid">
+            <div class="field">
+              <label for="sel-method" data-i="fMethod"></label>
+              <select id="sel-method">
+                <option value="manual" data-i="mManual"></option>
+                <option value="follow" data-i="mFollow"></option>
+                <option value="threebead" data-i="mThree"></option>
+                <option value="bothdir" data-i="mBoth"></option>
+                <option value="virtual" data-i="mVirtual"></option>
+                <option value="banker" data-i="mBanker"></option>
+                <option value="sideonly" data-i="mSideOnly"></option>
+              </select>
             </div>
-
-            <div class="panel">
-              <h3 data-i="batchT"></h3>
-              <div class="field">
-                <label for="in-batch" data-i="fBatch"></label>
-                <input type="number" id="in-batch" value="200" min="10" max="5000" step="10" />
-              </div>
-              <div class="btnrow">
-                <button type="button" class="btn" id="btn-batch"></button>
-              </div>
-              <div id="batch-out" style="margin-top:10px; font-size:14px"></div>
-              <canvas class="chart" id="batch-chart" height="190" style="display:none"></canvas>
+            <div class="field">
+              <label for="sel-prog" data-i="fProg"></label>
+              <select id="sel-prog">
+                <option value="flat" data-i="pFlat"></option>
+                <option value="martingale" data-i="pMart"></option>
+                <option value="ladder137" data-i="p137"></option>
+                <option value="paroli" data-i="pParoli"></option>
+                <option value="fibonacci" data-i="pFib"></option>
+                <option value="staircase" data-i="pStair"></option>
+              </select>
             </div>
-
-            <div class="panel">
-              <h3 data-i="cntT"></h3>
+            <div class="field">
+              <label for="in-bankroll" data-i="fBankroll"></label>
+              <input type="number" id="in-bankroll" value="10000" min="100" step="100" />
+            </div>
+            <div class="field">
+              <label for="in-unit" data-i="fUnit"></label>
+              <input type="number" id="in-unit" value="100" min="0" step="1" />
+            </div>
+            <div class="field">
+              <label for="sel-speed" data-i="fSpeed"></label>
+              <select id="sel-speed">
+                <option value="900" data-i="sSlow"></option>
+                <option value="350" selected data-i="sMed"></option>
+                <option value="90" data-i="sFast"></option>
+              </select>
+            </div>
+          </div>
+          <div class="btnrow sim-controls-actions">
+            <button type="button" class="btn ghost" id="btn-newshoe"></button>
+            <button type="button" class="btn ghost" id="btn-reset"></button>
+          </div>
+          <div id="legacy-controls" style="display:none">
+            <div class="manual-bets" id="manual-bets">
+              <button type="button" class="btn ghost" id="mb-b"></button>
+              <button type="button" class="btn ghost" id="mb-p"></button>
+            </div>
+            <div id="sidebet-wrap" style="display:none">
               <div class="field">
-                <label data-i="fD7Mode"></label>
-                <div class="seg" id="d7-seg">
-                  <button type="button" data-d7="off" class="on" data-i="d7Off"></button>
-                  <button type="button" data-d7="learn" data-i="d7Learn"></button>
-                  <button type="button" data-d7="practice" data-i="d7Practice"></button>
-                </div>
+                <label data-i="fSide"></label>
+                <div class="side-bet-grid" id="side-bet-grid"></div>
               </div>
-              <div class="field" style="margin-top:8px">
-                <label data-i="fCntSel"></label>
-                <div class="seg" id="cnt-seg">
-                  <button type="button" data-cnt="d7" class="on" data-i="cntD7"></button>
-                  <button type="button" data-cnt="p8" data-i="cntP8"></button>
-                </div>
-              </div>
-              <div id="d7-body" style="display:none">
-                <div style="display:flex; gap:18px; flex-wrap:wrap; align-items:baseline">
-                  <div><div style="font-size:12px; color:var(--ink-soft)" data-i="d7RC"></div><div class="count-big" id="d7-rc">0</div></div>
-                  <div><div style="font-size:12px; color:var(--ink-soft)" data-i="d7TC"></div><div class="count-big" id="d7-tc">0.0</div></div>
-                  <div><div style="font-size:12px; color:var(--ink-soft)" data-i="d7Decks"></div><div class="count-big" id="d7-decks">8.0</div></div>
-                </div>
-                <div id="d7-signal" style="margin-top:8px; font-size:15px"></div>
-                <div id="d7-practice" style="display:none; margin-top:10px">
-                  <div class="field">
-                    <label for="in-guess" data-i="d7Guess"></label>
-                    <input type="number" id="in-guess" step="1" />
-                  </div>
-                  <div class="btnrow">
-                    <button type="button" class="btn ghost" id="btn-guess"></button>
-                    <button type="button" class="btn ghost" id="btn-reveal"></button>
-                  </div>
-                  <div id="guess-out" style="margin-top:6px; font-size:14px"></div>
-                </div>
-                <p style="font-size:13px; color:var(--ink-soft); margin:10px 0 0" id="cnt-help"></p>
+              <div class="field">
+                <label for="in-sideunit" data-i="fSideUnit"></label>
+                <input type="number" id="in-sideunit" value="25" min="1" step="1" />
               </div>
             </div>
           </div>
+        </div>
 
-          <div>
-            <div class="panel">
-              <h3 data-i="tableT"></h3>
-              <div class="hand-display">
-                <div class="hand-box player">
-                  <h4 data-i="playerHand"></h4>
-                  <div class="pcards" id="p-cards"></div>
-                  <div><span data-i="totalLbl"></span> <span class="total" id="p-total">–</span></div>
+        <!-- Five always-present scoreboards, above the felt -->
+        <div class="panel scoreboard-panel">
+          <div class="scoreboard-head">
+            <h3 data-i="roadsT"></h3>
+            <span class="scoreboard-note" data-i="scoreboardNote"></span>
+          </div>
+          <div class="roads-top">
+            <div class="road-box">
+              <h4><span data-i="roadBead"></span></h4>
+              <div class="road-scroll"><div class="road-grid" id="road-bead" role="grid" aria-label="Bead Plate"></div></div>
+            </div>
+            <div class="road-box">
+              <h4><span data-i="roadBig"></span></h4>
+              <div class="road-scroll"><div class="road-grid" id="road-big" role="grid" aria-label="Big Road"></div></div>
+            </div>
+          </div>
+          <div class="derived-strip">
+            <div class="road-box">
+              <h4><span data-i="roadEye"></span></h4>
+              <div class="road-scroll"><div class="road-grid" id="road-eye" role="grid" aria-label="Big Eye Boy"></div></div>
+              <div class="ask-strip" id="ask-eye"></div>
+            </div>
+            <div class="road-box">
+              <h4><span data-i="roadSmall"></span></h4>
+              <div class="road-scroll"><div class="road-grid" id="road-small" role="grid" aria-label="Small Road"></div></div>
+              <div class="ask-strip" id="ask-small"></div>
+            </div>
+            <div class="road-box">
+              <h4><span data-i="roadCock"></span></h4>
+              <div class="road-scroll"><div class="road-grid" id="road-cock" role="grid" aria-label="Cockroach Pig"></div></div>
+              <div class="ask-strip" id="ask-cock"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Betting felt: Player / Banker / Tie / Pairs / Dragon 7 / Panda 8 -->
+        <div class="panel felt-panel">
+          <div class="felt" id="betting-felt">
+            <div class="felt-head">
+              <span class="felt-title" data-i="feltTitle"></span>
+              <span class="felt-sub" data-i="feltSub"></span>
+            </div>
+            <div class="felt-grid">
+              <button type="button" class="bet-spot player" data-bet="P" aria-label="Player">
+                <span class="spot-label" data-i="feltPlayer"></span>
+                <span class="spot-odds">1:1</span>
+                <span class="spot-chips" id="chips-P"></span>
+              </button>
+              <button type="button" class="bet-spot tie" data-bet="T" aria-label="Tie">
+                <span class="spot-label" data-i="feltTie"></span>
+                <span class="spot-odds">8:1</span>
+                <span class="spot-chips" id="chips-T"></span>
+              </button>
+              <button type="button" class="bet-spot banker" data-bet="B" aria-label="Banker">
+                <span class="spot-label" data-i="feltBanker"></span>
+                <span class="spot-odds">0.95:1</span>
+                <span class="spot-chips" id="chips-B"></span>
+              </button>
+              <button type="button" class="bet-spot pair-p" data-bet="PP" aria-label="Player Pair">
+                <span class="spot-label" data-i="feltPairP"></span>
+                <span class="spot-odds">11:1</span>
+                <span class="spot-chips" id="chips-PP"></span>
+              </button>
+              <button type="button" class="bet-spot pair-b" data-bet="BP" aria-label="Banker Pair">
+                <span class="spot-label" data-i="feltPairB"></span>
+                <span class="spot-odds">11:1</span>
+                <span class="spot-chips" id="chips-BP"></span>
+              </button>
+              <button type="button" class="bet-spot dragon7" data-bet="D7" aria-label="Dragon 7">
+                <span class="spot-label" data-i="feltD7"></span>
+                <span class="spot-odds">40:1</span>
+                <span class="spot-chips" id="chips-D7"></span>
+              </button>
+              <button type="button" class="bet-spot panda8" data-bet="P8" aria-label="Panda 8">
+                <span class="spot-label" data-i="feltP8"></span>
+                <span class="spot-odds">25:1</span>
+                <span class="spot-chips" id="chips-P8"></span>
+              </button>
+            </div>
+            <div class="felt-result" id="felt-result">—</div>
+          </div>
+          <div class="felt-controls">
+            <div class="chip-rack" id="chip-rack" role="group" aria-label="Chip denominations"></div>
+            <div class="felt-actions">
+              <button type="button" class="btn ghost" id="btn-undo"></button>
+              <button type="button" class="btn ghost" id="btn-rebet"></button>
+              <button type="button" class="btn gold" id="btn-deal"></button>
+              <button type="button" class="btn" id="btn-play"></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collapsible math and card-count lens -->
+        <details class="panel lens" id="math-lens">
+          <summary>
+            <span data-i="lensTitle"></span>
+            <span class="lens-sub" data-i="lensHint"></span>
+          </summary>
+          <div class="lens-body" id="lens-body"></div>
+        </details>
+
+        <div class="sim-lower">
+          <div class="panel">
+            <h3 data-i="tableT"></h3>
+            <div class="hand-display">
+              <div class="hand-box player">
+                <h4 data-i="playerHand"></h4>
+                <div class="pcards" id="p-cards"></div>
+                <div><span data-i="totalLbl"></span> <span class="total" id="p-total">–</span></div>
+              </div>
+              <div class="hand-box banker">
+                <h4 data-i="bankerHand"></h4>
+                <div class="pcards" id="b-cards"></div>
+                <div><span data-i="totalLbl"></span> <span class="total" id="b-total">–</span></div>
+              </div>
+            </div>
+            <div class="result-banner" id="result-banner">—</div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; font-size:14px">
+              <span class="sg" style="background:var(--surface2); border:1px solid var(--line); border-radius:10px; padding:7px 12px"><span data-i="shoeLbl"></span> <b id="st-shoe">1</b></span>
+              <span class="sg" style="background:var(--surface2); border:1px solid var(--line); border-radius:10px; padding:7px 12px"><span data-i="cardsLeft"></span> <b id="st-cards">416</b></span>
+              <span class="sg" style="background:var(--surface2); border:1px solid var(--line); border-radius:10px; padding:7px 12px"><span data-i="nextBet"></span> <b id="st-nextbet">—</b></span>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3 data-i="bankrollT"></h3>
+            <canvas class="chart" id="br-chart" height="190"></canvas>
+            <table class="stats-table" style="margin-top:8px">
+              <tr><td data-i="stBankroll"></td><td class="v" id="st-bankroll">–</td></tr>
+              <tr><td data-i="stPL"></td><td class="v" id="st-pl">–</td></tr>
+              <tr><td data-i="stHands"></td><td class="v" id="st-hands">0</td></tr>
+              <tr><td data-i="stWL"></td><td class="v" id="st-wl">0 / 0 / 0</td></tr>
+              <tr><td data-i="stPeak"></td><td class="v" id="st-peak">–</td></tr>
+              <tr><td data-i="stDD"></td><td class="v" id="st-dd">–</td></tr>
+              <tr><td data-i="stLargest"></td><td class="v" id="st-largest">–</td></tr>
+            </table>
+          </div>
+
+          <div class="panel" id="so-panel" style="display:none">
+            <h3 data-i="soTitle"></h3>
+            <p style="font-size:13.5px; color:var(--ink-soft); margin:0 0 10px" data-i="soLede"></p>
+            <div class="field">
+              <label data-i="soBetSel"></label>
+              <div id="so-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px"></div>
+              <div style="font-size:12.5px;color:var(--ink-soft);margin-top:6px" data-i="soFlatNote"></div>
+            </div>
+            <div class="field">
+              <label for="in-sounit" data-i="soUnit"></label>
+              <input type="number" id="in-sounit" value="25" min="1" step="1" />
+            </div>
+            <div class="field">
+              <label style="display:flex; align-items:center; gap:8px; font-size:14px; font-weight:600; color:var(--ink)">
+                <input type="checkbox" id="ck-soramp" /> <span data-i="soRamp"></span>
+              </label>
+              <div style="font-size:12.5px; color:var(--ink-soft); margin-top:4px" data-i="soRampHelp"></div>
+            </div>
+            <div class="field" id="so-maxwrap" style="display:none">
+              <label for="in-somax" data-i="soMaxU"></label>
+              <input type="number" id="in-somax" value="4" min="1" max="12" step="1" />
+            </div>
+            <canvas class="chart" id="so-chart" height="150" style="margin-top:6px"></canvas>
+            <table class="stats-table" style="margin-top:8px">
+              <tr><td data-i="soBets"></td><td class="v" id="so-bets">0</td></tr>
+              <tr><td data-i="soWL"></td><td class="v" id="so-wl">0 / 0</td></tr>
+              <tr><td data-i="soPL"></td><td class="v" id="so-pl">–</td></tr>
+              <tr><td data-i="soTrig"></td><td class="v" id="so-trig">0</td></tr>
+              <tr><td data-i="soTC"></td><td class="v" id="so-tc">–</td></tr>
+            </table>
+          </div>
+
+          <div class="panel">
+            <h3 data-i="cntT"></h3>
+            <div class="field">
+              <label data-i="fD7Mode"></label>
+              <div class="seg" id="d7-seg">
+                <button type="button" data-d7="off" class="on" data-i="d7Off"></button>
+                <button type="button" data-d7="learn" data-i="d7Learn"></button>
+                <button type="button" data-d7="practice" data-i="d7Practice"></button>
+              </div>
+            </div>
+            <div class="field" style="margin-top:8px">
+              <label data-i="fCntSel"></label>
+              <div class="seg" id="cnt-seg">
+                <button type="button" data-cnt="d7" class="on" data-i="cntD7"></button>
+                <button type="button" data-cnt="p8" data-i="cntP8"></button>
+              </div>
+            </div>
+            <div id="d7-body" style="display:none">
+              <div style="display:flex; gap:18px; flex-wrap:wrap; align-items:baseline">
+                <div><div style="font-size:12px; color:var(--ink-soft)" data-i="d7RC"></div><div class="count-big" id="d7-rc">0</div></div>
+                <div><div style="font-size:12px; color:var(--ink-soft)" data-i="d7TC"></div><div class="count-big" id="d7-tc">0.0</div></div>
+                <div><div style="font-size:12px; color:var(--ink-soft)" data-i="d7Decks"></div><div class="count-big" id="d7-decks">8.0</div></div>
+              </div>
+              <div id="d7-signal" style="margin-top:8px; font-size:15px"></div>
+              <div id="d7-practice" style="display:none; margin-top:10px">
+                <div class="field">
+                  <label for="in-guess" data-i="d7Guess"></label>
+                  <input type="number" id="in-guess" step="1" />
                 </div>
-                <div class="hand-box banker">
-                  <h4 data-i="bankerHand"></h4>
-                  <div class="pcards" id="b-cards"></div>
-                  <div><span data-i="totalLbl"></span> <span class="total" id="b-total">–</span></div>
+                <div class="btnrow">
+                  <button type="button" class="btn ghost" id="btn-guess"></button>
+                  <button type="button" class="btn ghost" id="btn-reveal"></button>
                 </div>
+                <div id="guess-out" style="margin-top:6px; font-size:14px"></div>
               </div>
-              <div class="result-banner" id="result-banner">—</div>
-              <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; font-size:14px">
-                <span class="sg" style="background:var(--surface2); border:1px solid var(--line); border-radius:10px; padding:7px 12px"><span data-i="shoeLbl"></span> <b id="st-shoe">1</b></span>
-                <span class="sg" style="background:var(--surface2); border:1px solid var(--line); border-radius:10px; padding:7px 12px"><span data-i="cardsLeft"></span> <b id="st-cards">416</b></span>
-                <span class="sg" style="background:var(--surface2); border:1px solid var(--line); border-radius:10px; padding:7px 12px"><span data-i="nextBet"></span> <b id="st-nextbet">—</b></span>
-              </div>
+              <p style="font-size:13px; color:var(--ink-soft); margin:10px 0 0" id="cnt-help"></p>
             </div>
+          </div>
 
-            <div class="panel">
-              <h3 data-i="bankrollT"></h3>
-              <canvas class="chart" id="br-chart" height="190"></canvas>
-              <table class="stats-table" style="margin-top:8px">
-                <tr><td data-i="stBankroll"></td><td class="v" id="st-bankroll">–</td></tr>
-                <tr><td data-i="stPL"></td><td class="v" id="st-pl">–</td></tr>
-                <tr><td data-i="stHands"></td><td class="v" id="st-hands">0</td></tr>
-                <tr><td data-i="stWL"></td><td class="v" id="st-wl">0 / 0 / 0</td></tr>
-                <tr><td data-i="stPeak"></td><td class="v" id="st-peak">–</td></tr>
-                <tr><td data-i="stDD"></td><td class="v" id="st-dd">–</td></tr>
-                <tr><td data-i="stLargest"></td><td class="v" id="st-largest">–</td></tr>
-              </table>
+          <div class="panel">
+            <h3 data-i="batchT"></h3>
+            <div class="field">
+              <label for="in-batch" data-i="fBatch"></label>
+              <input type="number" id="in-batch" value="200" min="10" max="5000" step="10" />
             </div>
+            <div class="btnrow">
+              <button type="button" class="btn" id="btn-batch"></button>
+            </div>
+            <div id="batch-out" style="margin-top:10px; font-size:14px"></div>
+            <canvas class="chart" id="batch-chart" height="190" style="display:none"></canvas>
+          </div>
 
-            <div class="panel">
-              <h3 data-i="roadsT"></h3>
-              <div class="roads">
-                <div class="road-box"><h4 data-i="roadBead"></h4><div class="road-scroll"><div class="road-grid" id="road-bead"></div></div></div>
-                <div class="road-box"><h4 data-i="roadBig"></h4><div class="road-scroll"><div class="road-grid" id="road-big"></div></div></div>
-                <div class="road-box"><h4 data-i="roadEye"></h4><div class="road-scroll"><div class="road-grid" id="road-eye"></div></div></div>
-                <div class="road-box"><h4 data-i="roadSmall"></h4><div class="road-scroll"><div class="road-grid" id="road-small"></div></div></div>
-                <div class="road-box"><h4 data-i="roadCock"></h4><div class="road-scroll"><div class="road-grid" id="road-cock"></div></div></div>
-              </div>
-            </div>
-
-            <div class="panel">
-              <h3 data-i="logT"></h3>
-              <div class="log" id="sim-log"></div>
-            </div>
+          <div class="panel wide">
+            <h3 data-i="logT"></h3>
+            <div class="log" id="sim-log"></div>
           </div>
         </div>
       </section>
@@ -826,7 +1051,33 @@
           logNoBet: "no bet (signal off / waiting for pattern)",
           batchDone: "Batch complete", bShoes: "shoes", bProfitable: "profitable shoes", bAvg: "Average shoe", bBest: "Best shoe", bWorst: "Worst shoe", bTotal: "Total across all shoes", bBusted: "shoes busted", bustCta: "Sizing did not save the bankroll. See the Kelly math on why bet size beats progressions →",
           vpSignal: "VP signal", vpOn: "ON — betting", vpOff: "OFF — sitting out",
-          shoeWord: "Shoe", handWord: "Hand"
+          shoeWord: "Shoe", handWord: "Hand",
+          zeroRoad: "No hands yet — deal to populate",
+          tieOpening: "Tie(s) before the first Banker/Player result", naturalMark: "Natural 8 or 9",
+          scoreboardNote: "Five grids, always visible · six rows each",
+          askB: "Ask B", askP: "Ask P", askNote: "Conditional pattern preview — not an outcome prediction",
+          feltTitle: "Betting felt", feltSub: "Player · Banker · Tie · Pairs · Dragon 7 · Panda 8",
+          feltHint: "Tap a spot to place chips", feltLocked: "Chips are locked in this simulation mode",
+          feltPlayer: "Player", feltBanker: "Banker", feltTie: "Tie", feltPairP: "Player Pair", feltPairB: "Banker Pair", feltD7: "Dragon 7", feltP8: "Panda 8",
+          undo: "Undo", rebet: "Rebet", dealShort: "Deal", chipRack: "Chips",
+          lensTitle: "Math & Card-Count Lens", lensHint: "remaining 8 / 9 / 4 · Dragon 7 & Panda 8",
+          lensRemaining: "Remaining cards", lensCards: "Cards left", lensDecks: "Decks left",
+          lensRank8: "8s left", lensRank9: "9s left", lensRank4: "4s left",
+          lensD7: "Dragon 7", lensP8: "Panda 8",
+          lensBaseP: "Base probability", lensPay: "Payout", lensEdge: "House edge", lensFair: "Fair odds",
+          lensCount: "Jacobson count", lensTC: "True count", lensTrigger: "Published trigger",
+          lensApprox: "Approximate fresh-shoe baselines — not the exact probability of the next hand.",
+          lensCountNote: "The count is a composition heuristic. It does not equal a probability and does not make the next hand predictable.",
+          lensRemainNote: "Remaining 8/9/4 are shown for composition awareness. Dragon 7 counts 8/9 as +2 and 4–7 as −1; Panda 8 uses its own six-value count.",
+          lensD7Note: "Dragon 7: Banker wins with a three-card total of 7. The 40:1 payout is below fair odds.",
+          lensP8Note: "Panda 8: Player wins with a three-card total of 8. The 25:1 payout is below fair odds.",
+          lensFormula: "EV check", lensZero: "Start a shoe to populate the lens.",
+          askB: "Ask B", askP: "Ask P", askNote: "Conditional pattern preview — not an outcome prediction.",
+          feltNoBet: "No chips on the felt — place a bet or deal an empty hand.",
+          feltBankroll: "Not enough bankroll for that chip.",
+          feltUndoEmpty: "Nothing to undo — the felt is already clear.",
+          feltRebetEmpty: "No previous bet to repeat yet.",
+          feltCleared: "Bets cleared from the felt."
         },
         zh: {
           tagline: "百家樂策略指南、模擬器與邊注數學",
@@ -902,7 +1153,33 @@
           logNoBet: "本局不下注（無訊號／等待路型）",
           batchDone: "批量測試完成", bShoes: "靴", bProfitable: "獲利牌靴", bAvg: "平均每靴", bBest: "最佳一靴", bWorst: "最差一靴", bTotal: "全部合計", bBusted: "靴爆倉", bustCta: "注碼階梯救不了本金。看凱利公式為何注碼大小比進階法重要 →",
           vpSignal: "虛擬玩家訊號", vpOn: "開啟——跟注", vpOff: "關閉——觀望",
-          shoeWord: "靴", handWord: "局"
+          shoeWord: "靴", handWord: "局",
+          zeroRoad: "尚無結果——發牌後顯示",
+          tieOpening: "首個莊／閒結果之前的和局", naturalMark: "天生 8 或 9 點",
+          scoreboardNote: "五個路盤，永遠顯示 · 每盤六行",
+          askB: "問莊", askP: "問閒", askNote: "條件式路單預覽——不是結果預測",
+          feltTitle: "下注氈", feltSub: "莊 · 閒 · 和 · 對子 · 龍七 · 熊貓八",
+          feltHint: "點擊下注區放置籌碼", feltLocked: "此模擬模式下注區已鎖定",
+          feltPlayer: "閒", feltBanker: "莊", feltTie: "和", feltPairP: "閒對", feltPairB: "莊對", feltD7: "龍七", feltP8: "熊貓八",
+          undo: "復原", rebet: "重押", dealShort: "發牌", chipRack: "籌碼",
+          lensTitle: "數學與算牌鏡頭", lensHint: "剩餘 8 / 9 / 4 · 龍七與熊貓八",
+          lensRemaining: "剩餘牌張", lensCards: "剩餘牌數", lensDecks: "剩餘副數",
+          lensRank8: "剩餘 8", lensRank9: "剩餘 9", lensRank4: "剩餘 4",
+          lensD7: "龍七", lensP8: "熊貓八",
+          lensBaseP: "基準機率", lensPay: "賠率", lensEdge: "莊家優勢", lensFair: "公平賠率",
+          lensCount: "Jacobson 計數", lensTC: "真數", lensTrigger: "公開觸發值",
+          lensApprox: "新牌靴的近似基準——不是下一手的精確機率。",
+          lensCountNote: "計數是牌張組成的啟發式工具，不等於機率，也不能讓下一手變得可預測。",
+          lensRemainNote: "剩餘 8/9/4 僅供牌張組成參考。龍七把 8/9 計 +2、4–7 計 −1；熊貓八使用另一套六值計數。",
+          lensD7Note: "龍七：莊家以三張牌合計 7 點取勝。40:1 的賠率低於公平賠率。",
+          lensP8Note: "熊貓八：閒家以三張牌合計 8 點取勝。25:1 的賠率低於公平賠率。",
+          lensFormula: "期望值驗算", lensZero: "開始一靴牌後顯示。",
+          askB: "問莊", askP: "問閒", askNote: "條件式路單預覽——不是結果預測。",
+          feltNoBet: "氈面上沒有籌碼——請下注，或直接發牌。",
+          feltBankroll: "資金不足，無法放置該籌碼。",
+          feltUndoEmpty: "沒有可撤銷的動作——氈面已經清空。",
+          feltRebetEmpty: "尚無上一注可以重複。",
+          feltCleared: "已清空氈面注碼。"
         }
       };
       var LANG = "en";
@@ -1563,6 +1840,8 @@
         $("mb-b").textContent = t("manualB"); $("mb-p").textContent = t("manualP");
         $("manual-bets").classList.toggle("show", settings().method === "manual"); syncSideBetWrap();
         $("btn-deal").textContent = t("deal");
+        $("btn-undo").textContent = t("undo");
+        $("btn-rebet").textContent = t("rebet");
         $("btn-play").textContent = playing ? t("pause") : t("play");
         $("btn-newshoe").textContent = t("newShoe");
         $("btn-reset").textContent = t("reset");
@@ -1620,9 +1899,22 @@
         var pos, x, y;
         if (!road.last) { pos = { x: 0, y: 0 }; road.colX = 0; }
         else if (color === road.last.color) {
-          x = road.last.x; y = road.last.y + 1;
-          if (y > 5 || road.cells[x + "," + y]) { y = road.last.y; x = road.last.x + 1; while (road.cells[x + "," + y]) x++; }
-          pos = { x: x, y: y };
+          if (road.last.x > road.colX) {
+            /* already on a dragon tail: keep running right along the same row */
+            x = road.last.x + 1; y = road.last.y;
+            while (road.cells[x + "," + y]) { y--; if (y < 0) { y = 5; x++; } }
+            pos = { x: x, y: y };
+          } else {
+            y = road.last.y + 1;
+            if (y > 5 || road.cells[road.last.x + "," + y]) {
+              /* column full or cell below occupied: turn right, climbing one row only when blocked */
+              x = road.last.x + 1; y = road.last.y;
+              while (road.cells[x + "," + y]) { y--; if (y < 0) { y = 5; x++; } }
+            } else {
+              x = road.last.x;
+            }
+            pos = { x: x, y: y };
+          }
         } else {
           x = road.colX + 1; while (road.cells[x + ",0"]) x++;
           pos = { x: x, y: 0 }; road.colX = x;
@@ -1712,7 +2004,7 @@
       /* ---------- live session state ---------- */
       var shoeArr = [], shoeIdx = 0, cutAt = 0, shoeOver = false, shoeNo = 0;
       var ctx = freshCtx(), tracks = [], manualSide = "B";
-      var beadResults = [], bigCols = [], tieMarks = {}, lastBigKey = null;
+      var beadResults = [], bigCols = [], tieMarks = {}, lastBigKey = null, bigMeta = {}, openingTies = 0;
       var roads = null;
       var S = null, playing = false, timer = null;
       var d7Mode = "off", d7RC = 0, d7Revealed = false, lastHand = null;
@@ -1767,6 +2059,24 @@
       }
       function sideUnit() { return Math.max(1, parseFloat($("in-sideunit").value) || 25); }
 
+      /* ---------- felt betting state ---------- */
+      var FELT_SIDES = ["P", "B", "T", "BP", "PP", "D7", "P8"];
+      var CHIP_SIZES = [5, 25, 100, 500, 1000];
+      var chipSize = 25;
+      var feltBets = emptyFeltBets();
+      var lastFeltBets = null;
+      var betHistory = [];
+      var lastFeltResult = null;
+      var feltNotice = null;
+      function emptyFeltBets() { return { P: 0, B: 0, T: 0, BP: 0, PP: 0, D7: 0, P8: 0 }; }
+      function cloneBets(o) { var r = {}, k; for (k in o) r[k] = o[k]; return r; }
+      function feltTotal() { var t = 0, k; for (k in feltBets) t += feltBets[k]; return t; }
+      function feltCount() { var n = 0, k; for (k in feltBets) if (feltBets[k] > 0) n++; return n; }
+      function canBet() { return S && !S.busted && settings().method === "manual"; }
+      function pushBetHistory() { betHistory.push(cloneBets(feltBets)); if (betHistory.length > 60) betHistory.shift(); }
+      function clearFeltBets() { feltBets = emptyFeltBets(); betHistory = []; }
+      function clearFelt() { clearFeltBets(); lastFeltResult = null; }
+
       function settings() {
         return {
           method: $("sel-method").value, prog: $("sel-prog").value,
@@ -1776,22 +2086,32 @@
         };
       }
       function resetRoads() {
-        beadResults = []; bigCols = []; tieMarks = {}; lastBigKey = null;
+        beadResults = []; bigCols = []; tieMarks = {}; lastBigKey = null; bigMeta = {}; openingTies = 0;
         roads = { big: makeRoad(), eye: makeRoad(), small: makeRoad(), cock: makeRoad() };
       }
       function derivedMark(c, d, back) {
-        var ref = c - back;
+        if (c < 0 || d < 0) return null;
         if (d === 0) {
+          var ref = c - back;
           if (ref < 0) return null;
           return bigCols[c - 1].length === bigCols[ref].length ? "R" : "B";
         }
-        var ci = ref < 0 ? 0 : ref;
-        return bigCols[ci].length > d ? "R" : "B";
+        var left = c - (back - 1);
+        if (left < 0) return null;
+        /* filled in the same row -> red; stopped exactly one row above -> blue; stopped further up -> red */
+        return bigCols[left].length === d ? "B" : "R";
+      }
+      function derivedPreview(back, nextColor) {
+        if (!bigCols.length) return null;
+        var c = bigCols.length - 1, d = bigCols[c].length;
+        if (bigCols[c][0] !== nextColor) { c = bigCols.length; d = 0; }
+        return derivedMark(c, d, back);
       }
       function applyResultToRoads(hand) {
         beadResults.push(hand);
         if (hand.res === "T") {
           if (lastBigKey) tieMarks[lastBigKey] = (tieMarks[lastBigKey] || 0) + 1;
+          else openingTies++;
           return;
         }
         var color = hand.res;
@@ -1800,6 +2120,11 @@
         var c = bigCols.length - 1, d = bigCols[c].length - 1;
         var pos = roadAdd(roads.big, color);
         lastBigKey = pos.x + "," + pos.y;
+        bigMeta[lastBigKey] = {
+          natural: !!hand.natural, total: hand.res === "B" ? hand.bv : hand.pv,
+          openingTies: openingTies, pair: hand.res === "B" ? !!hand.bPair : !!hand.pPair
+        };
+        openingTies = 0;
         var specs = [[roads.eye, 2], [roads.small, 3], [roads.cock, 4]], i, m;
         for (i = 0; i < specs.length; i++) {
           m = derivedMark(c, d, specs[i][1]);
@@ -1813,12 +2138,14 @@
         ctx = freshCtx(); tracks = makeTracks(settings().method);
         d7RC = 0; p8RC = 0; d7Revealed = false;
         resetRoads();
+        clearFelt(); lastFeltBets = null;
       }
       function resetSession() {
         stopPlay();
         var st = settings();
         S = { start: st.bankroll, bankroll: st.bankroll, peak: st.bankroll, maxDD: 0, hands: 0, wins: 0, losses: 0, ties: 0, largest: 0, history: [st.bankroll], busted: false };
         shoeNo = 0; lastHand = null; soStats = soFresh(); soTC = [];
+        clearFelt(); lastFeltBets = null;
         newShoeState();
         $("sim-log").innerHTML = "";
         logLine(t("logShoe") + shoeNo + " —");
@@ -1836,6 +2163,7 @@
       function step() {
         if (!S || S.busted) { stopPlay(); return; }
         var st = settings();
+        if (st.method === "manual") { stepFelt(); return; }
         if (shoeOver) { logLine(t("logShoeEnd")); newShoeState(); logLine(t("logShoe") + shoeNo + " —"); }
         var bets = [], i, tr, side, amt, total = 0;
         if (st.method === "sideonly") { stepSideOnly(st); return; }
@@ -1899,6 +2227,58 @@
         applyResultToRoads(hand);
         if (shoeIdx >= cutAt) shoeOver = true;
         var resTxt = hand.res === "B" ? t("resB") : hand.res === "P" ? t("resP") : t("resT");
+        logLine("#" + S.hands + " " + sideName("P") + " " + hand.pv + " · " + sideName("B") + " " + hand.bv + " — " + resTxt + (parts.length ? " · " + parts.join("; ") : " · " + t("logNoBet")));
+        renderAll();
+      }
+
+      /* ---------- manual felt betting ---------- */
+      function stepFelt() {
+        if (!S || S.busted) { stopPlay(); return; }
+        if (shoeOver) { logLine(t("logShoeEnd")); newShoeState(); logLine(t("logShoe") + shoeNo + " —"); }
+        var total = feltTotal();
+        if (total > S.bankroll) {
+          var rem = S.bankroll, k;
+          for (k in feltBets) { feltBets[k] = Math.min(feltBets[k], rem); rem -= feltBets[k]; }
+          total = feltTotal();
+        }
+        var dealt = dealFrom(shoeArr, shoeIdx); shoeIdx = dealt.next;
+        var hand = dealt.hand; lastHand = hand;
+        var i;
+        for (i = 0; i < hand.pc.length; i++) d7RC += d7Value(hand.pc[i].r);
+        for (i = 0; i < hand.bc.length; i++) d7RC += d7Value(hand.bc[i].r);
+        for (i = 0; i < hand.pc.length; i++) p8RC += p8Value(hand.pc[i].r);
+        for (i = 0; i < hand.bc.length; i++) p8RC += p8Value(hand.bc[i].r);
+        d7Revealed = false;
+        var delta = 0, parts = [];
+        function settle(label, amt, win, push, pay) {
+          if (!amt) return;
+          var profit = push ? 0 : (win ? amt * pay : -amt);
+          delta += profit;
+          if (amt > S.largest) S.largest = amt;
+          parts.push(t("logBet") + " " + fmt$(amt) + " " + t("logOn") + " " + label + " → " +
+            (push ? t("logPush") : win ? t("logWin") + " " + fmt$(profit) : t("logLose") + " " + fmt$(-amt)));
+        }
+        settle(sideName("P"), feltBets.P, hand.res === "P", hand.res === "T", 1);
+        settle(sideName("B"), feltBets.B, hand.res === "B", hand.res === "T", 0.95);
+        settle(t("feltTie"), feltBets.T, hand.res === "T", false, 8);
+        settle(t("feltPairP"), feltBets.PP, hand.pPair, false, 11);
+        settle(t("feltPairB"), feltBets.BP, hand.bPair, false, 11);
+        settle(t("feltD7"), feltBets.D7, hand.dragon, false, 40);
+        settle(t("feltP8"), feltBets.P8, hand.panda, false, 25);
+        S.bankroll += delta;
+        S.hands++;
+        if (total > 0) { if (delta > 0) S.wins++; else if (delta < 0) S.losses++; else S.ties++; }
+        else if (hand.res === "T") S.ties++;
+        if (S.bankroll > S.peak) S.peak = S.bankroll;
+        var dd = S.peak - S.bankroll; if (dd > S.maxDD) S.maxDD = dd;
+        S.history.push(S.bankroll);
+        updateCtx(ctx, hand.res);
+        applyResultToRoads(hand);
+        if (shoeIdx >= cutAt) shoeOver = true;
+        lastFeltBets = cloneBets(feltBets);
+        clearFeltBets();
+        var resTxt = hand.res === "B" ? t("resB") : hand.res === "P" ? t("resP") : t("resT");
+        lastFeltResult = resTxt + (parts.length ? " · " + (delta >= 0 ? "+" : "") + fmt$(delta) : " · " + t("logNoBet"));
         logLine("#" + S.hands + " " + sideName("P") + " " + hand.pv + " · " + sideName("B") + " " + hand.bv + " — " + resTxt + (parts.length ? " · " + parts.join("; ") : " · " + t("logNoBet")));
         renderAll();
       }
@@ -2094,43 +2474,107 @@
           pos = key.split(",");
           html += '<div class="cell ' + clsFn(road.cells[key]) + '" style="grid-column:' + (parseInt(pos[0], 10) + 1) + ";grid-row:" + (parseInt(pos[1], 10) + 1) + '">' + (metaFn ? metaFn(key) : "") + "</div>";
         }
-        var el = document.createElement("div");
         return { html: html, cols: road.maxX + 1 };
       }
-      function setRoad(elId, road, clsFn, metaFn) {
-        var el = $(elId), r = roadGridHTML(road, clsFn, metaFn);
-        el.style.gridTemplateColumns = "repeat(" + Math.max(1, r.cols) + ", 17px)";
-        el.style.gridTemplateRows = "repeat(6, 17px)";
+      function emptyGridHTML(cols) {
+        var html = "", i;
+        for (i = 0; i < cols * 6; i++) {
+          html += '<div class="cell empty" style="grid-column:' + (Math.floor(i / 6) + 1) + ";grid-row:" + (i % 6 + 1) + '"></div>';
+        }
+        return html;
+      }
+      function setRoad(elId, road, clsFn, metaFn, minCols) {
+        var el = $(elId), box = el.closest(".road-box");
+        var keys = Object.keys(road.cells);
+        if (!keys.length) {
+          el.style.gridTemplateColumns = "repeat(12, var(--cell))";
+          el.style.gridTemplateRows = "repeat(6, var(--cell))";
+          el.innerHTML = emptyGridHTML(12);
+          if (box) { box.dataset.zero = "1"; box.dataset.zeroLabel = t("zeroRoad"); }
+          var sc0 = el.parentElement; if (sc0) sc0.scrollLeft = 0;
+          return;
+        }
+        var r = roadGridHTML(road, clsFn, metaFn);
+        var cols = Math.max(minCols || 1, r.cols);
+        el.style.gridTemplateColumns = "repeat(" + cols + ", var(--cell))";
+        el.style.gridTemplateRows = "repeat(6, var(--cell))";
         el.innerHTML = r.html;
-        var sc = el.parentElement; sc.scrollLeft = sc.scrollWidth;
+        if (box) box.dataset.zero = "0";
+        var sc = el.parentElement; if (sc) sc.scrollLeft = sc.scrollWidth;
+      }
+      function bigCellMeta(key) {
+        var m = bigMeta[key] || {}, out = "";
+        if (m.openingTies) out += '<span class="tie-open-badge" title="' + t("tieOpening") + '">' + m.openingTies + "</span>";
+        if (tieMarks[key]) out += '<span class="tie-slash"></span><span class="tie-n">' + tieMarks[key] + "</span>";
+        if (m.natural) out += '<span class="nat-dot" title="' + t("naturalMark") + '"></span>';
+        return out;
+      }
+      function askMarkHTML(color, kind) {
+        if (!color) return '<span class="ask-mark none">—</span>';
+        var shape = kind === "eye" ? "hollow" : (kind === "small" ? "solid" : "slash");
+        var col = color === "R" ? "red" : "blue";
+        return '<span class="ask-mark ' + shape + " " + col + '"></span>';
+      }
+      function askHTML(back, kind) {
+        return '<span class="ask-chip" title="' + t("askNote") + '"><b>' + t("askB") + "</b> " + askMarkHTML(derivedPreview(back, "B"), kind) + "</span>" +
+          '<span class="ask-chip" title="' + t("askNote") + '"><b>' + t("askP") + "</b> " + askMarkHTML(derivedPreview(back, "P"), kind) + "</span>";
       }
       function renderRoads() {
         if (!roads) return;
         var beadEl = $("road-bead"), cols = Math.max(1, Math.ceil(beadResults.length / 6)), html = "", i, h;
-        beadEl.style.gridTemplateColumns = "repeat(" + cols + ", 17px)";
-        beadEl.style.gridTemplateRows = "repeat(6, 17px)";
-        for (i = 0; i < beadResults.length; i++) {
-          h = beadResults[i];
-          var cls = h.res === "B" ? "bead-b" : h.res === "P" ? "bead-p" : "bead-t";
-          var ch = LANG === "zh" ? (h.res === "B" ? "莊" : h.res === "P" ? "閒" : "和") : h.res;
-          var dots = (h.bPair ? '<span class="pair-dot pair-b"></span>' : "") + (h.pPair ? '<span class="pair-dot pair-p"></span>' : "");
-          html += '<div class="cell bead ' + cls + '" style="grid-column:' + (Math.floor(i / 6) + 1) + ";grid-row:" + (i % 6 + 1) + '">' + ch + dots + "</div>";
+        var beadBox = beadEl.closest(".road-box");
+        if (!beadResults.length) {
+          beadEl.style.gridTemplateColumns = "repeat(12, var(--cell))";
+          beadEl.style.gridTemplateRows = "repeat(6, var(--cell))";
+          beadEl.innerHTML = emptyGridHTML(12);
+          if (beadBox) { beadBox.dataset.zero = "1"; beadBox.dataset.zeroLabel = t("zeroRoad"); }
+        } else {
+          beadEl.style.gridTemplateColumns = "repeat(" + cols + ", var(--cell))";
+          beadEl.style.gridTemplateRows = "repeat(6, var(--cell))";
+          for (i = 0; i < beadResults.length; i++) {
+            h = beadResults[i];
+            var cls = h.res === "B" ? "bead-b" : h.res === "P" ? "bead-p" : "bead-t";
+            var ch = LANG === "zh" ? (h.res === "B" ? "莊" : h.res === "P" ? "閒" : "和") : h.res;
+            var dots = (h.bPair ? '<span class="pair-dot pair-b"></span>' : "") + (h.pPair ? '<span class="pair-dot pair-p"></span>' : "");
+            html += '<div class="cell bead ' + cls + '" style="grid-column:' + (Math.floor(i / 6) + 1) + ";grid-row:" + (i % 6 + 1) + '">' + ch + dots + "</div>";
+          }
+          beadEl.innerHTML = html;
+          if (beadBox) beadBox.dataset.zero = "0";
         }
-        beadEl.innerHTML = html;
-        var bsc = beadEl.parentElement; bsc.scrollLeft = bsc.scrollWidth;
-        var bigMeta = {};
-        setRoad("road-big", roads.big, function (c) { return c === "B" ? "b" : "p"; }, function (key) {
-          var out = "";
-          if (tieMarks[key]) out += '<span class="tie-n">' + tieMarks[key] + "</span>";
-          return out;
-        });
-        // pair dots on big road: rebuild from stored positions is complex; dots live on bead plate instead.
+        var bsc = beadEl.parentElement; if (bsc) bsc.scrollLeft = bsc.scrollWidth;
+
+        var bigEl = $("road-big"), bigBox = bigEl.closest(".road-box");
+        if (!Object.keys(roads.big.cells).length && openingTies) {
+          bigEl.style.gridTemplateColumns = "repeat(1, var(--cell))";
+          bigEl.style.gridTemplateRows = "repeat(6, var(--cell))";
+          bigEl.innerHTML = '<div class="cell tie-open" style="grid-column:1;grid-row:1"><span class="tie-slash"></span><span class="tie-n">' + openingTies + "</span></div>";
+          if (bigBox) bigBox.dataset.zero = "0";
+          var bsc2 = bigEl.parentElement; if (bsc2) bsc2.scrollLeft = 0;
+        } else {
+          setRoad("road-big", roads.big, function (c) { return c === "B" ? "b" : "p"; }, bigCellMeta);
+        }
         setRoad("road-eye", roads.eye, function (c) { return c === "R" ? "mark-r" : "mark-b"; }, null);
-        setRoad("road-small", roads.small, function (c) { return c === "R" ? "mark-r" : "mark-b"; }, null);
-        setRoad("road-cock", roads.cock, function (c) { return c === "R" ? "solid-r" : "solid-b"; }, null);
+        setRoad("road-small", roads.small, function (c) { return c === "R" ? "solid-r" : "solid-b"; }, null);
+        setRoad("road-cock", roads.cock, function (c) { return c === "R" ? "slash-r" : "slash-b"; }, null);
+        var ae = $("ask-eye"), as = $("ask-small"), ac = $("ask-cock");
+        if (ae) { ae.innerHTML = askHTML(2, "eye"); ae.title = t("askNote"); }
+        if (as) { as.innerHTML = askHTML(3, "small"); as.title = t("askNote"); }
+        if (ac) { ac.innerHTML = askHTML(4, "cock"); ac.title = t("askNote"); }
       }
+
       function nextBetText() {
         var st = settings(), parts = [], i, side, amt;
+        if (st.method === "manual") {
+          var fb = [], k;
+          if (feltBets.P) fb.push(t("feltPlayer") + " " + fmt$(feltBets.P));
+          if (feltBets.B) fb.push(t("feltBanker") + " " + fmt$(feltBets.B));
+          if (feltBets.T) fb.push(t("feltTie") + " " + fmt$(feltBets.T));
+          if (feltBets.PP) fb.push(t("feltPairP") + " " + fmt$(feltBets.PP));
+          if (feltBets.BP) fb.push(t("feltPairB") + " " + fmt$(feltBets.BP));
+          if (feltBets.D7) fb.push(t("feltD7") + " " + fmt$(feltBets.D7));
+          if (feltBets.P8) fb.push(t("feltP8") + " " + fmt$(feltBets.P8));
+          return fb.length ? fb.join(" · ") : "—";
+        }
         for (i = 0; i < tracks.length; i++) {
           side = trackPick(tracks[i], ctx, false);
           if (side) { amt = progUnits(st.prog, tracks[i].st) * st.unit; parts.push(sideName(side) + " " + fmt$(amt)); }
@@ -2237,7 +2681,93 @@
         var decks = Math.max(0.1, (shoeArr.length - shoeIdx) / 52);
         $("so-tc").textContent = (d7RC / decks).toFixed(1) + " / " + (p8RC / decks).toFixed(1);
       }
-      function renderAll() { renderHand(); renderStats(); renderRoads(); renderD7(); drawBrChart(); renderSoStats(); drawSoChart(); }
+      function buildChipRack() {
+        var rack = $("chip-rack");
+        if (!rack) return;
+        rack.innerHTML = "";
+        CHIP_SIZES.forEach(function (size) {
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "chip-btn"; b.setAttribute("data-chip", String(size));
+          b.textContent = "$" + size;
+          b.addEventListener("click", function () { chipSize = size; feltNotice = null; renderFelt(); });
+          rack.appendChild(b);
+        });
+      }
+      function renderFelt() {
+        var locked = !canBet();
+        var spots = document.querySelectorAll(".bet-spot");
+        Array.prototype.forEach.call(spots, function (btn) {
+          var side = btn.getAttribute("data-bet");
+          var amt = feltBets[side] || 0;
+          btn.classList.toggle("has-bet", amt > 0);
+          btn.classList.toggle("is-locked", locked);
+          btn.disabled = locked;
+          btn.setAttribute("aria-disabled", locked ? "true" : "false");
+          var chips = document.getElementById("chips-" + side);
+          if (chips) {
+            if (amt > 0) {
+              var dots = "", n = Math.min(6, Math.max(1, Math.ceil(amt / 100))), i;
+              for (i = 0; i < n; i++) dots += '<span class="chip-dot"></span>';
+              chips.innerHTML = dots + '<span class="chip-amt">' + fmt$(amt) + "</span>";
+            } else {
+              chips.innerHTML = "";
+            }
+          }
+        });
+        var rack = $("chip-rack");
+        if (rack) {
+          Array.prototype.forEach.call(rack.children, function (b) {
+            b.classList.toggle("on", parseInt(b.getAttribute("data-chip"), 10) === chipSize);
+          });
+        }
+        var fr = $("felt-result");
+        if (fr) fr.textContent = locked ? t("feltLocked") : (feltNotice || lastFeltResult || t("feltHint"));
+        var play = $("btn-play");
+        if (play && settings().method === "manual") play.disabled = true;
+        else if (play) play.disabled = false;
+      }
+      function remainingRankCounts() {
+        var c = { 4: 0, 8: 0, 9: 0 }, i, r;
+        for (i = shoeIdx; i < shoeArr.length; i++) { r = shoeArr[i].r; if (c[r] !== undefined) c[r]++; }
+        return c;
+      }
+      function renderLens() {
+        var el = $("lens-body");
+        if (!el) return;
+        if (!shoeArr.length) { el.innerHTML = '<p class="lens-note">' + t("lensZero") + "</p>"; return; }
+        var c = remainingRankCounts();
+        var decks = Math.max(0, (shoeArr.length - shoeIdx) / 52);
+        var d7tc = d7RC / Math.max(0.1, decks);
+        var p8tc = p8RC / Math.max(0.1, decks);
+        var d7p = 0.022534, p8p = 0.034543;
+        var d7edge = (1 - d7p * 41) * 100;
+        var p8edge = (1 - p8p * 26) * 100;
+        var d7fair = 1 / d7p - 1;
+        var p8fair = 1 / p8p - 1;
+        el.innerHTML =
+          '<div class="lens-tiles">' +
+            '<div class="lens-tile"><span class="k">' + t("lensRank8") + '</span><span class="v">' + c[8] + '</span><span class="s">' + t("lensRemaining") + '</span></div>' +
+            '<div class="lens-tile"><span class="k">' + t("lensRank9") + '</span><span class="v">' + c[9] + '</span><span class="s">' + t("lensRemaining") + '</span></div>' +
+            '<div class="lens-tile"><span class="k">' + t("lensRank4") + '</span><span class="v">' + c[4] + '</span><span class="s">' + t("lensRemaining") + '</span></div>' +
+            '<div class="lens-tile"><span class="k">' + t("lensCards") + '</span><span class="v">' + Math.max(0, shoeArr.length - shoeIdx) + '</span><span class="s">' + t("lensDecks") + " " + decks.toFixed(1) + '</span></div>' +
+            '<div class="lens-tile"><span class="k">' + t("lensD7") + '</span><span class="v">' + d7RC + '</span><span class="s">' + t("lensTC") + ' ' + d7tc.toFixed(1) + " · " + t("lensTrigger") + " +4</span></div>" +
+            '<div class="lens-tile"><span class="k">' + t("lensP8") + '</span><span class="v">' + p8RC + '</span><span class="s">' + t("lensTC") + ' ' + p8tc.toFixed(1) + " · " + t("lensTrigger") + " +11</span></div>" +
+          '</div>' +
+          '<div class="lens-grid">' +
+            '<div class="lens-card"><h4>' + t("lensD7") + ' · ' + t("lensFormula") + '</h4>' +
+              '<p>' + t("lensBaseP") + ': <span class="num">≈ ' + (d7p * 100).toFixed(4) + '%</span> · ' + t("lensPay") + ': <span class="num">40:1</span></p>' +
+              '<p>' + t("lensFair") + ': <span class="num">≈ ' + d7fair.toFixed(2) + ':1</span> · ' + t("lensEdge") + ': <span class="num">' + d7edge.toFixed(2) + '%</span></p>' +
+              '<p>(1 − 0.022534 × 41) × 100 = ' + d7edge.toFixed(2) + '%</p>' +
+              '<p>' + t("lensD7Note") + '</p></div>' +
+            '<div class="lens-card"><h4>' + t("lensP8") + ' · ' + t("lensFormula") + '</h4>' +
+              '<p>' + t("lensBaseP") + ': <span class="num">≈ ' + (p8p * 100).toFixed(4) + '%</span> · ' + t("lensPay") + ': <span class="num">25:1</span></p>' +
+              '<p>' + t("lensFair") + ': <span class="num">≈ ' + p8fair.toFixed(2) + ':1</span> · ' + t("lensEdge") + ': <span class="num">' + p8edge.toFixed(2) + '%</span></p>' +
+              '<p>(1 − 0.034543 × 26) × 100 = ' + p8edge.toFixed(2) + '%</p>' +
+              '<p>' + t("lensP8Note") + '</p></div>' +
+          '</div>' +
+          '<p class="lens-note">' + t("lensRemainNote") + " " + t("lensApprox") + " " + t("lensCountNote") + '</p>';
+      }
+      function renderAll() { renderHand(); renderStats(); renderRoads(); renderD7(); drawBrChart(); renderSoStats(); drawSoChart(); renderFelt(); renderLens(); }
 
       /* ---------- controls wiring ---------- */
       function stopPlay() { playing = false; if (timer) { clearInterval(timer); timer = null; } $("btn-play").textContent = t("play"); }
@@ -2255,7 +2785,7 @@
       $("sel-method").addEventListener("change", function () {
         tracks = makeTracks(settings().method);
         $("manual-bets").classList.toggle("show", settings().method === "manual"); syncSideBetWrap(); syncSoPanel();
-        renderStats();
+        renderStats(); renderFelt();
       });
       $("sel-prog").addEventListener("change", function () { tracks = makeTracks(settings().method); renderStats(); });
       function buildSideBetGrid() {
@@ -2321,8 +2851,59 @@
       $("ck-soramp").addEventListener("change", function () { $("so-maxwrap").style.display = this.checked ? "block" : "none"; });
       window.addEventListener("resize", function () { drawBrChart(); drawSoChart(); });
 
+      /* ---------- felt betting wiring ---------- */
+      function placeChip(side) {
+        if (!canBet()) return;
+        if (feltTotal() + chipSize > S.bankroll) { feltNotice = t("feltBankroll"); renderFelt(); return; }
+        pushBetHistory();
+        feltBets[side] = (feltBets[side] || 0) + chipSize;
+        feltNotice = null;
+        renderFelt();
+      }
+      function removeChip(side) {
+        if (!canBet() || !feltBets[side]) return;
+        pushBetHistory();
+        feltBets[side] = Math.max(0, feltBets[side] - chipSize);
+        feltNotice = null;
+        renderFelt();
+      }
+      function clearChip(side) {
+        if (!canBet() || !feltBets[side]) return;
+        pushBetHistory();
+        feltBets[side] = 0;
+        feltNotice = null;
+        renderFelt();
+      }
+      function undoBet() {
+        if (!canBet()) return;
+        if (!betHistory.length) { feltNotice = t("feltUndoEmpty"); renderFelt(); return; }
+        feltBets = betHistory.pop();
+        feltNotice = null;
+        renderFelt();
+      }
+      function rebetBet() {
+        if (!canBet()) return;
+        if (!lastFeltBets) { feltNotice = t("feltRebetEmpty"); renderFelt(); return; }
+        var total = 0, k;
+        for (k in lastFeltBets) total += lastFeltBets[k];
+        if (total > S.bankroll) { feltNotice = t("feltBankroll"); renderFelt(); return; }
+        pushBetHistory();
+        feltBets = cloneBets(lastFeltBets);
+        feltNotice = null;
+        renderFelt();
+      }
+      Array.prototype.forEach.call(document.querySelectorAll(".bet-spot"), function (btn) {
+        var side = btn.getAttribute("data-bet");
+        btn.addEventListener("click", function () { placeChip(side); });
+        btn.addEventListener("contextmenu", function (e) { e.preventDefault(); removeChip(side); });
+        btn.addEventListener("dblclick", function (e) { e.preventDefault(); clearChip(side); });
+      });
+      $("btn-undo").addEventListener("click", undoBet);
+      $("btn-rebet").addEventListener("click", rebetBet);
+
       /* ---------- init ---------- */
       buildSideBetGrid();
+      buildChipRack();
       syncManualBtns(); syncSoPanel();
       resetSession();
       applyLang();
