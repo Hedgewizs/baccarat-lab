@@ -825,7 +825,7 @@
           logShoe: "— New shoe #", logShoeEnd: "— Shoe finished (cut card) —",
           logBust: "Bankroll can no longer cover the next bet. Session stopped — reset or lower the unit.",
           logNoBet: "no bet (signal off / waiting for pattern)",
-          batchDone: "Batch complete", bShoes: "shoes", bProfitable: "profitable shoes", bAvg: "Average shoe", bBest: "Best shoe", bWorst: "Worst shoe", bTotal: "Total across all shoes", bBusted: "shoes busted",
+          batchDone: "Batch complete", bShoes: "shoes", bProfitable: "profitable shoes", bAvg: "Average shoe", bBest: "Best shoe", bWorst: "Worst shoe", bTotal: "Total across all shoes", bBusted: "shoes busted", bustCta: "Sizing did not save the bankroll. See the Kelly math on why bet size beats progressions →",
           vpSignal: "VP signal", vpOn: "ON — betting", vpOff: "OFF — sitting out",
           shoeWord: "Shoe", handWord: "Hand"
         },
@@ -901,7 +901,7 @@
           logShoe: "—— 新牌靴 #", logShoeEnd: "—— 本靴結束（切牌卡）——",
           logBust: "資金不足以支付下一注，本場結束——請重置或調低基本注碼。",
           logNoBet: "本局不下注（無訊號／等待路型）",
-          batchDone: "批量測試完成", bShoes: "靴", bProfitable: "獲利牌靴", bAvg: "平均每靴", bBest: "最佳一靴", bWorst: "最差一靴", bTotal: "全部合計", bBusted: "靴爆倉",
+          batchDone: "批量測試完成", bShoes: "靴", bProfitable: "獲利牌靴", bAvg: "平均每靴", bBest: "最佳一靴", bWorst: "最差一靴", bTotal: "全部合計", bBusted: "靴爆倉", bustCta: "注碼階梯救不了本金。看凱利公式為何注碼大小比進階法重要 →",
           vpSignal: "虛擬玩家訊號", vpOn: "開啟——跟注", vpOff: "關閉——觀望",
           shoeWord: "靴", handWord: "局"
         }
@@ -2019,6 +2019,11 @@
             t("bProfitable") + ": <b>" + prof + "</b> (" + (100 * prof / n).toFixed(1) + "%) · " + t("bBusted") + ": <b>" + bust + "</b><br>" +
             t("bAvg") + ": <b>" + fmt$(tot / n) + "</b> · " + t("bTotal") + ": <b>" + fmt$(tot) + "</b><br>" +
             t("bBest") + ": <b>" + fmt$(best) + "</b> · " + t("bWorst") + ": <b>" + fmt$(worst) + "</b>";
+          if (bust > 0) {
+            html += '<div style="margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:6px;background:var(--surface2);font-size:13px;line-height:1.5">' +
+              '<a href="https://iamthecasino.com/articles/casino/advantage-plays.html#kelly-engine" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;text-decoration:none">' +
+              t("bustCta") + '</a></div>';
+          }
           $("batch-out").innerHTML = html;
           $("batch-chart").style.display = "block";
           drawHistogram($("batch-chart"), nets);
