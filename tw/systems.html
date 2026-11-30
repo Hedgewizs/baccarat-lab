@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<title>馬丁格爾 vs 1-3-2-6：批量測試結果 | Baccarat Lab</title>
+<meta name="description" content="馬丁格爾、1-3-2-6 與平注在莊注上的比較：20,000 場、每場 100 手。同樣 1.06% 的優勢，虧損金額與破產率卻大不相同。">
+<link rel="canonical" href="https://baccarat.iamthecasino.com/tw/systems.html" />
+<meta property="og:title" content="馬丁格爾 vs 1-3-2-6：批量測試結果" />
+<meta property="og:description" content="同樣每手 1.06% 的優勢——為什麼馬丁格爾的虧損是平注的四倍，還有 12.8% 的場次破產？" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://baccarat.iamthecasino.com/tw/systems.html" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230b1120%22/><text x=%2250%22 y=%2274%22 font-size=%2262%22 text-anchor=%22middle%22>🃏</text></svg>" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "直纜 vs 1-3-2-6：批量測試揭示的真相",
+  "description": "以 20,000 次、每次 100 手的莊注 session 實測各種注碼系統。",
+  "author": {"@type": "Organization", "name": "Hedgewiz"},
+  "publisher": {"@type": "Organization", "name": "I Am The Casino"},
+  "mainEntityOfPage": "https://baccarat.iamthecasino.com/tw/systems.html"
+}
+</script>
+<style>
+  :root{--bg:#0b1120;--surface:#131e30;--line:#243550;--ink:#e8eef7;--dim:#93a4bd;--gold:#d4af37;--green:#3fbf7f;--red:#e0685f}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--gold)}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+  header.site{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+  .header-in{max-width:860px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .brand{font-weight:800;letter-spacing:.01em}
+  .brand span{color:var(--gold)}
+  nav.main{display:flex;gap:16px;font-size:.9rem}
+  nav.main a{color:var(--dim);text-decoration:none}
+  nav.main a:hover,nav.main a[aria-current]{color:var(--gold)}
+  h1{font-size:2.05rem;line-height:1.25;margin:36px 0 10px;letter-spacing:-.01em}
+  .lede{color:var(--dim);font-size:1.06rem;margin:0 0 30px}
+  h2{font-size:1.32rem;margin:40px 0 10px;color:var(--gold)}
+  h3{font-size:1.05rem;margin:26px 0 8px}
+  p{margin:0 0 15px}
+  table{width:100%;border-collapse:collapse;margin:20px 0;font-size:.94rem}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+  th{color:var(--dim);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .neg{color:var(--red)}
+  .pos{color:var(--green)}
+  .box{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:8px;padding:18px 20px;margin:26px 0}
+  .box strong{color:var(--gold)}
+  .calc{background:#0e1626;border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86rem;overflow-x:auto;margin:18px 0;color:#c9d6ea}
+  .cta{display:inline-block;background:var(--gold);color:#141414;font-weight:800;text-decoration:none;padding:12px 22px;border-radius:6px;margin:10px 0 4px}
+  .fine{color:var(--dim);font-size:.8rem;line-height:1.6;margin-top:16px}
+  footer.site{border-top:1px solid var(--line);margin-top:48px;padding:26px 0 40px;color:var(--dim);font-size:.85rem}
+  footer.site a{color:var(--dim)}
+  @media (max-width:520px){
+    .wrap{padding:0 12px}
+    .header-in{padding:12px}
+    table{table-layout:fixed;font-size:.78rem}
+    th,td{padding:7px 4px;word-break:break-word}
+    th{font-size:.68rem;letter-spacing:.02em}
+    .calc{font-size:.76rem;padding:12px}
+    h1{font-size:1.55rem}
+  }
+</style>
+<link rel="alternate" hreflang="en" href="https://baccarat.iamthecasino.com/systems.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://baccarat.iamthecasino.com/tw/systems.html">
+<link rel="alternate" hreflang="x-default" href="https://baccarat.iamthecasino.com/systems.html">
+</head>
+
+<body>
+
+<header class="site">
+  <div class="header-in">
+    <div class="brand">Baccarat <span class="lab">Lab</span></div>
+    <nav class="main">
+      <a href="index.html#sim">模擬器</a>
+      <a href="guide.html">莊家優勢</a>
+      <a href="sidebets.html">邊注</a>
+      <a href="systems.html" aria-current="page">系統</a>
+      <a href="../systems.html" style="margin-left:auto;color:var(--gold);font-weight:700">EN</a>
+    </nav>
+  </div>
+</header>
+
+
+<main class="wrap">
+  <h1>馬丁格爾 vs 1-3-2-6：批量測試結果</h1>
+  <p class="lede">每一種進階法都賣同一個承諾：把輸的場次變成贏的場次。批量測試說的比較窄——進階法改變的是你下注多少，因此改變你輸掉多少美元、多常破產。它們不改變優勢。</p>
+
+  <h2>唯一不會動的數字</h2>
+  <p>八副牌、5% 抽水的莊注，每下注一美元期望回報 −1.06%。這是手牌的性質，不是你的下注模式決定的。平注 5 美元玩 100 手，總投注額 500 美元，期望虧損約 5.30 美元。同樣 100 手用馬丁格爾，總投注額可能達到 1,700 美元——期望虧損是<em>那個</em>數字的 1.06%，約 18 美元。</p>
+  <p>優勢百分比完全相同。美元金額不同。這就是整個故事，也是為什麼進階法在短期內感覺有效：它們把穩定的小虧損，轉換成一個「經常小贏、偶爾大輸」的塊狀分布。</p>
+
+  <div class="calc">期望虧損 = 1.06% × 總投注額<br>平注：      1.06% × $500  = −$5.30<br>馬丁格爾：  1.06% × $1,700 = −$18.02<br>1-3-2-6：   1.06% × $950  = −$10.07</div>
+
+  <h2>批量測試</h2>
+  <p>20,000 場、每場 100 手，起始賭本 1,000 美元，基礎注碼 5 美元，桌限 500 美元，只押莊。同樣的牌靴、同樣的規則，三種下注模式。</p>
+
+  <table>
+    <thead>
+      <tr><th>策略</th><th class="num">平均總投注</th><th class="num">平均淨損益</th><th class="num">平均最大回撤</th><th class="num">破產場次</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>平注 $5</td><td class="num">$500</td><td class="num neg">−$4.99</td><td class="num">$56</td><td class="num">0.0%</td></tr>
+      <tr><td>馬丁格爾（1,2,4,8…）</td><td class="num">$1,697</td><td class="num neg">−$20.28</td><td class="num">$362</td><td class="num neg">12.8%</td></tr>
+      <tr><td>1-3-2-6</td><td class="num">$951</td><td class="num neg">−$10.97</td><td class="num">$124</td><td class="num">0.0%</td></tr>
+    </tbody>
+  </table>
+
+  <p>三個觀察，對這些系統都不怎麼客氣。</p>
+  <p><strong>馬丁格爾輸掉的金額是平注的四倍。</strong>它輸的百分比沒有比較高——它把 3.4 倍的資金推過同一個 1.06% 的優勢。進階法沒有打敗賭場，它只是買了更多曝險。</p>
+  <p><strong>12.8% 的馬丁格爾場次以零賭本收場。</strong>這就是加倍階梯的代價：一連串輸注會強迫以指數級放大的注碼，賭本在桌限之前就先用完。平注在 20,000 場裡從未破產。</p>
+  <p><strong>1-3-2-6 虧得比馬丁格爾少，因為它下得少。</strong>1-3-2-6 的總投注額只有馬丁格爾的 56%，期望虧損也大致是這個比例。它沒有比較聰明，只是比較小。</p>
+
+  <div class="box">
+    <strong>機制，說白話：</strong>進階法是一套選擇注碼大小的規則。每一手的期望值都是注碼 ×（−1.06%）。把所有手牌加總，期望虧損只取決於總投注額。任何「輸了就加注」的系統，必然增加總投注額，因此增加期望虧損——同時還加上平注沒有的破產風險。
+  </div>
+
+  <h2>為什麼這些場次感覺會贏</h2>
+  <p>馬丁格爾經常小贏。大多數循環以一個單位的利潤結束，感覺像系統在運作。輸的循環很少但很大——而它們正是終結場次的那種。平均結果不變；分布變了。那是變異數的交易，不是優勢。</p>
+  <p>1-3-2-6 比較溫和：它在連贏時加注，任何一輸就重置。這讓它的總投注額低於馬丁格爾，也讓它的回撤比較小。但它仍然在同一台 1.06% 的絞盤上，只是轉得慢一點。</p>
+
+  <h2>這對你的意義</h2>
+  <p>如果你已經在玩，進階法能做的只有兩件事：改變你輸錢的速度，以及改變你破產的機率。兩者都對你不利。唯一真正能降低期望虧損的方法，是減少總投注額——玩少一點、注碼小一點，或者不要玩。</p>
+  <p>如果你想要改變優勢，你必須改變注項——換成更便宜的注，或可算牌的邊注。注碼規則做不到。這不是關於紀律的意見；這是算術說的，而批量測試只是把算術接上隨機數產生器。</p>
+
+  <a class="cta" href="index.html?view=sim&amp;batch=200">在模擬器裡自己跑批量測試 →</a>
+  <p class="fine">模擬：20,000 場 × 100 手，八副牌 Punto Banco，只押莊，5% 抽水，1,000 美元賭本，5 美元基礎注碼，500 美元桌限，馬丁格爾最多加倍七次。莊／閒勝率 45.86% / 44.62%，和局 9.52%。教育分析，非建議。</p>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Baccarat Lab 是 <a href="https://iamthecasino.com/tw/">I Am The Casino</a> 網絡的一員。更多實驗室：<a href="https://craps.iamthecasino.com/tw/">Craps Lab</a> · <a href="https://blackjack.iamthecasino.com/tw/">Blackjack Lab</a> · <a href="https://roulette.iamthecasino.com/tw/">Roulette Lab</a> · <a href="https://videopoker.iamthecasino.com/tw/">Video Poker Lab</a> · <a href="https://slots.iamthecasino.com/tw/">Slots Lab</a></p>
+    <p class="fine">© 2026 Hedgewiz。請只用輸得起的錢遊玩。</p>
+  </div>
+</footer>
+
+</body>
+</html>

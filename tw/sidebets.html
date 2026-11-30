@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>龍七與熊貓八：算牌數學 | Baccarat Lab</title>
+<meta name="description" content="龍七賠 40:1、莊家優勢 7.61%；熊貓八賠 25:1、優勢 10.19%。命中率、損益兩平點數，以及讓龍七變成正期望值的 Jacobson 算牌法。" />
+<link rel="canonical" href="https://baccarat.iamthecasino.com/tw/sidebets.html" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="龍七與熊貓八：算牌數學" />
+<meta property="og:description" content="為什麼這兩種百家樂邊注可以算牌、觸發點數是什麼，以及優勢有多薄。" />
+<meta property="og:url" content="https://baccarat.iamthecasino.com/tw/sidebets.html" />
+<meta name="theme-color" content="#0d5c3f" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b1120'/%3E%3Ctext x='50' y='74' font-size='62' text-anchor='middle'%3E%F0%9F%83%8F%3C/text%3E%3C/svg%3E" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "龍七與熊貓八：算牌數學",
+  "description": "兩種可算牌的百家樂邊注的命中率、損益兩平門檻與 Jacobson 算牌法。",
+  "url": "https://baccarat.iamthecasino.com/tw/sidebets.html",
+  "author": { "@type": "Organization", "name": "Hedgewiz" },
+  "publisher": { "@type": "Organization", "name": "I Am The Casino", "url": "https://iamthecasino.com/tw/" },
+  "isPartOf": { "@type": "WebApplication", "name": "Baccarat Lab", "url": "https://baccarat.iamthecasino.com/tw/" }
+}
+</script>
+<style>
+  :root{
+    --bg:#0b1120; --surface:#111c2e; --surface2:#16233a; --line:#243552;
+    --ink:#e8eef8; --ink-soft:#94a3b8; --gold:#d4af37; --green:#10b981;
+    --red:#ef4444; --blue:#60a5fa;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--gold)}
+  .wrap{max-width:820px;margin:0 auto;padding:0 20px}
+  header.site{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+  .header-in{max-width:820px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .brand{font-weight:800;font-size:1.1rem;letter-spacing:.02em}
+  .brand .lab{color:var(--gold)}
+  nav.main{display:flex;gap:14px;flex-wrap:wrap;font-size:.9rem}
+  nav.main a{color:var(--ink-soft);text-decoration:none}
+  nav.main a:hover,nav.main a[aria-current]{color:var(--gold)}
+  h1{font-size:2rem;line-height:1.25;margin:32px 0 8px;letter-spacing:-.02em}
+  .lede{color:var(--ink-soft);font-size:1.05rem;margin:0 0 28px}
+  h2{font-size:1.35rem;margin:38px 0 10px;color:var(--gold)}
+  h3{font-size:1.08rem;margin:26px 0 8px}
+  p{margin:0 0 14px}
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.92rem}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+  th{color:var(--ink-soft);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .box{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:16px 18px;margin:20px 0}
+  .box strong{color:var(--gold)}
+  .calc{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86rem;overflow-x:auto;margin:16px 0}
+  .cta{display:inline-block;background:var(--gold);color:#1a1a1a;font-weight:800;padding:12px 20px;border-radius:8px;text-decoration:none;margin:8px 0 4px}
+  footer.site{border-top:1px solid var(--line);margin-top:48px;padding:26px 0 40px;color:var(--ink-soft);font-size:.85rem}
+  footer.site a{color:var(--ink-soft)}
+  .fine{font-size:.78rem;color:var(--ink-soft);opacity:.8;margin-top:12px}
+</style>
+<link rel="alternate" hreflang="en" href="https://baccarat.iamthecasino.com/sidebets.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://baccarat.iamthecasino.com/tw/sidebets.html">
+<link rel="alternate" hreflang="x-default" href="https://baccarat.iamthecasino.com/sidebets.html">
+</head>
+
+<body>
+
+<header class="site">
+  <div class="header-in">
+    <div class="brand">Baccarat <span class="lab">Lab</span></div>
+    <nav class="main">
+      <a href="index.html#sim">模擬器</a>
+      <a href="guide.html">莊家優勢</a>
+      <a href="sidebets.html" aria-current="page">邊注</a>
+      <a href="systems.html">系統</a>
+      <a href="../sidebets.html" style="margin-left:auto;color:var(--gold);font-weight:700">EN</a>
+    </nav>
+  </div>
+</header>
+
+
+<main class="wrap">
+  <h1>龍七與熊貓八：算牌數學</h1>
+  <p class="lede">大多數百家樂邊注都是莊家優勢 10–20% 的彩券。其中兩種不一樣，因為它們的賠付取決於特定牌——也就是說，牌靴組成會改變它們的機率。</p>
+
+  <h2>這兩種注</h2>
+  <table>
+    <thead><tr><th>注項</th><th>贏的條件</th><th class="num">賠率</th><th class="num">命中率</th><th class="num">莊家優勢</th></tr></thead>
+    <tbody>
+      <tr><td>龍七</td><td>莊家以三張牌合計 7 點贏</td><td class="num">40 : 1</td><td class="num">2.25%</td><td class="num">7.61%</td></tr>
+      <tr><td>熊貓八</td><td>閒家以三張牌合計 8 點贏</td><td class="num">25 : 1</td><td class="num">3.48%</td><td class="num">10.19%</td></tr>
+    </tbody>
+  </table>
+  <p>兩者都是「三張牌」注：手牌必須補到第三張，並落在目標點數。天生 8 點或 9 點會直接結束該局，所以任何讓天生贏家更常出現的因素，都會讓這兩種注更難中。這就是算它們的全部基礎。</p>
+
+  <div class="calc">40:1 的損益兩平 → 1 / 41 = 2.439% 命中率<br>25:1 的損益兩平 → 1 / 26 = 3.846% 命中率<br><br>龍七基準 2.25% → 距損益兩平差 0.19 個百分點<br>熊貓八基準 3.48% → 距損益兩平差 0.37 個百分點</div>
+
+  <p>這些差距很小。這就是為什麼只有這兩種注值得算，其餘的不值得：牌靴只要移動零點幾個百分點，正負號就會翻轉。</p>
+
+  <h2>Jacobson 算牌法怎麼運作</h2>
+  <p>公開的龍七算牌法——一般歸功於 Eliot Jacobson——在每張牌離開牌靴時給它一個數值：</p>
+  <table>
+    <thead><tr><th>牌</th><th class="num">算牌值</th></tr></thead>
+    <tbody>
+      <tr><td>8、9</td><td class="num">+2</td></tr>
+      <tr><td>4、5、6、7</td><td class="num">−1</td></tr>
+      <tr><td>其他所有牌</td><td class="num">0</td></tr>
+    </tbody>
+  </table>
+  <p>把累計點數除以剩餘牌副數，得到 <strong>真實點數</strong>。龍七的觸發點是真實點數 <strong>+4</strong> 以上；熊貓八是 <strong>+11</strong> 以上。超過觸發點，這個注就是正期望值，可以下；低於觸發點，就坐著不動。</p>
+  <p>邏輯是機械式的。8 和 9 會製造天生贏家與提早結束的點數。當它們被消耗掉，更多手牌會補到第三張——三張牌合計 7 點和 8 點就更常出現。算牌法測量的正是這種消耗。</p>
+
+  <h2>用模擬器驗證機制</h2>
+  <p>你不必憑信心接受這個機制。跑三百萬手八副牌，會重現公開的基準率：龍七 2.25%、熊貓八 3.48%。然後改變牌靴組成，看命中率怎麼移動。</p>
+  <table>
+    <thead><tr><th>牌靴</th><th class="num">龍七命中率</th><th class="num">優勢（莊家 − / 玩家 +）</th></tr></thead>
+    <tbody>
+      <tr><td>完整八副牌</td><td class="num">2.25%</td><td class="num">−7.61%</td></tr>
+      <tr><td>抽掉所有 9</td><td class="num">2.77%</td><td class="num">+13.6%</td></tr>
+    </tbody>
+  </table>
+  <p>把 9 從牌靴裡抽掉，龍七的命中率就超過 2.439% 的損益兩平，還有餘裕。莊家優勢不只是縮小——它變號了。這就是可算牌邊注的樣子，也是為什麼算牌法追蹤 8 和 9，而不是 4 到 7。</p>
+  <p>效果在不同點數之間並不對稱。在同一個模擬裡，抽掉 8 反而讓龍七命中率<em>下降</em>，這就是為什麼算牌法把 8 和 9 當成一組，而不是獨立的訊號。公開系統是比一個下午的模擬更嚴謹的成果；把這些數字當成機制的示範，而不是系統的替代品。</p>
+
+  <div class="box">
+    <strong>誠實的警告：</strong>40:1 賠付、2.5% 命中率，是高度變異的注。就算真的有優勢，震盪也非常劇烈——那種注可以在優勢出現之前就把賭本清空。請按這個現實調整注碼，或者乾脆不要下。
+  </div>
+
+  <h2>為什麼熊貓八更難</h2>
+  <p>熊貓八需要真實點數 +11，大約是龍七觸發點的三倍；賠付卻只有 25:1，優勢更薄。如果你只打算學一種算牌法，學龍七。</p>
+  <p>其他邊注——大小虎、龍寶、和局、對子——沒有可比較的算牌法。它們的賠付不對牌靴組成敏感，莊家優勢也太高，沒有任何現實的算牌法能補回來。</p>
+
+  <h2>不用真錢練習</h2>
+  <p>模擬器有專門的龍七算牌模式：它會發牌、顯示真實點數，並讓你在觸發點出現時決定要不要下注。練習幾百靴，你就會感受到這個注的節奏——以及為什麼大多數時候正確的動作是不下注。</p>
+
+  <a class="cta" href="index.html#sim-sideonly">打開龍七算牌練習 →</a>
+  <p class="fine">僅供教育分析。基準率與優勢為八副牌數字；組成實驗是每種牌靴 400,000 手的模擬，命中率約有 ±0.02 個百分點的抽樣誤差。</p>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Baccarat Lab 是 <a href="https://iamthecasino.com/tw/">I Am The Casino</a> 網絡的一員。更多實驗室：<a href="https://craps.iamthecasino.com/tw/">Craps Lab</a> · <a href="https://blackjack.iamthecasino.com/tw/">Blackjack Lab</a> · <a href="https://roulette.iamthecasino.com/tw/">Roulette Lab</a> · <a href="https://videopoker.iamthecasino.com/tw/">Video Poker Lab</a> · <a href="https://slots.iamthecasino.com/tw/">Slots Lab</a></p>
+    <p class="fine">© 2026 Hedgewiz。請只用輸得起的錢遊玩。</p>
+  </div>
+</footer>
+
+</body>
+</html>

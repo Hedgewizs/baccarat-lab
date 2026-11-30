@@ -1,7 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://baccarat.iamthecasino.com/</loc><lastmod>2026-11-29</lastmod><priority>1.0</priority></url>
-  <url><loc>https://baccarat.iamthecasino.com/guide.html</loc><lastmod>2026-11-29</lastmod><priority>0.9</priority></url>
-  <url><loc>https://baccarat.iamthecasino.com/sidebets.html</loc><lastmod>2026-11-29</lastmod><priority>0.9</priority></url>
-  <url><loc>https://baccarat.iamthecasino.com/systems.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://baccarat.iamthecasino.com/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://baccarat.iamthecasino.com/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://baccarat.iamthecasino.com/tw/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://baccarat.iamthecasino.com/"/>
+  </url>
+  <url>
+    <loc>https://baccarat.iamthecasino.com/guide.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://baccarat.iamthecasino.com/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://baccarat.iamthecasino.com/tw/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://baccarat.iamthecasino.com/guide.html"/>
+  </url>
+  <url>
+    <loc>https://baccarat.iamthecasino.com/sidebets.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://baccarat.iamthecasino.com/sidebets.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://baccarat.iamthecasino.com/tw/sidebets.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://baccarat.iamthecasino.com/sidebets.html"/>
+  </url>
+  <url>
+    <loc>https://baccarat.iamthecasino.com/systems.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://baccarat.iamthecasino.com/systems.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://baccarat.iamthecasino.com/tw/systems.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://baccarat.iamthecasino.com/systems.html"/>
+  </url>
+  <url>
+    <loc>https://baccarat.iamthecasino.com/tw/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://baccarat.iamthecasino.com/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://baccarat.iamthecasino.com/tw/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://baccarat.iamthecasino.com/"/>
+  </url>
+  <url>
+    <loc>https://baccarat.iamthecasino.com/tw/guide.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://baccarat.iamthecasino.com/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://baccarat.iamthecasino.com/tw/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://baccarat.iamthecasino.com/guide.html"/>
+  </url>
+  <url>
+    <loc>https://baccarat.iamthecasino.com/tw/sidebets.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://baccarat.iamthecasino.com/sidebets.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://baccarat.iamthecasino.com/tw/sidebets.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://baccarat.iamthecasino.com/sidebets.html"/>
+  </url>
+  <url>
+    <loc>https://baccarat.iamthecasino.com/tw/systems.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://baccarat.iamthecasino.com/systems.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://baccarat.iamthecasino.com/tw/systems.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://baccarat.iamthecasino.com/systems.html"/>
+  </url>
 </urlset>

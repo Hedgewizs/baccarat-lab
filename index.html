@@ -468,6 +468,9 @@
       @media(max-width:640px){.book-card{flex-direction:column;gap:14px}.book-cover{width:110px}.gear-icon{width:auto}}
 </style>
   <link rel="canonical" href="https://baccarat.iamthecasino.com/">
+<link rel="alternate" hreflang="en" href="https://baccarat.iamthecasino.com/">
+<link rel="alternate" hreflang="zh-Hant" href="https://baccarat.iamthecasino.com/tw/">
+<link rel="alternate" hreflang="x-default" href="https://baccarat.iamthecasino.com/">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -849,6 +852,13 @@
             </div>
             <div id="batch-out" style="margin-top:10px; font-size:14px"></div>
             <canvas class="chart" id="batch-chart" height="190" style="display:none"></canvas>
+            <div class="card" id="share-card" style="margin-top:14px;padding:14px">
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button type="button" class="btn" id="btn-copy-share">Copy Share Link</button>
+                <button type="button" class="btn" id="btn-png">Download Proof Card (PNG)</button>
+              </div>
+              <p id="share-note" style="margin:8px 0 0;font-size:12.5px;color:var(--ink-soft)">Share links serialize this simulator's settings. Baccarat uses Math.random, so a link reproduces the setup — not the exact outcomes.</p>
+            </div>
           </div>
 
           <div class="panel wide">
@@ -973,6 +983,7 @@
       </div>
     </footer>
 
+    <script src="share.js"></script>
     <script>
       /* ================= i18n strings ================= */
       var I18N = {
@@ -1041,8 +1052,8 @@
           merchBtn: "Visit the merch shop",
           footAffil: "Affiliate disclosure: some links on this page are Amazon affiliate links. As an Amazon Associate I earn from qualifying purchases.",
           footBy: "Baccarat Lab — by",
-          nlTitle: "📬 iamthecasino.com — the letter",
-          nlDesc: "Weekly: one options trade idea with the math, one casino truth, one comp-cruise deal. Free forever. Unsubscribe anytime.", footLabs: "More Labs — craps, baccarat, roulette, blackjack, video poker & slots", footFine: "Educational content about baccarat strategy and mathematics. Nothing here is financial or gambling advice, and no system overcomes the house edge. Play responsibly, within your means.",
+          nlTitle: "📬 Offline Casino AP Cheat Sheet & Comp Cruise Deals",
+          nlDesc: "Weekly notes on casino math, advantage play, and comp cruise deals. Free to subscribe; unsubscribe anytime.", footLabs: "More Labs — craps, baccarat, roulette, blackjack, video poker & slots", footFine: "Educational content about baccarat strategy and mathematics. Nothing here is financial or gambling advice, and no system overcomes the house edge. Play responsibly, within your means.",
           resB: "Banker wins", resP: "Player wins", resT: "Tie — bets push",
           nat: "natural", logBet: "Bet", logOn: "on", logWin: "won", logLose: "lost", logPush: "push",
           logShoe: "— New shoe #", logShoeEnd: "— Shoe finished (cut card) —",
@@ -1143,8 +1154,8 @@
           merchBtn: "前往周邊商店",
           footAffil: "聯盟行銷揭露：本頁部分連結為 Amazon 聯盟連結。作為 Amazon Associate，我從符合條件的購買中賺取佣金。",
           footBy: "Baccarat Lab — 作者",
-          nlTitle: "📬 成為莊家——電子報",
-          nlDesc: "每週：一筆附數學的交易想法、一個賭場真相、一個郵輪優惠。永久免費，隨時退訂。", footLabs: "更多實驗室 — 花旗骰、百家樂、輪盤、二十一點、電子撲克、角子機", footFine: "本站為百家樂策略與數學的教育內容，不構成任何財務或博弈建議，任何系統都無法克服莊家優勢。請理性娛樂、量力而為。",
+          nlTitle: "📬 離線賭場 AP 攻略速查表 & 郵輪優惠",
+          nlDesc: "每週刊分享賭場數學、優勢玩法與郵輪優惠。免費訂閱，隨時退訂。", footLabs: "更多實驗室 — 花旗骰、百家樂、輪盤、二十一點、電子撲克、角子機", footFine: "本站為百家樂策略與數學的教育內容，不構成任何財務或博弈建議，任何系統都無法克服莊家優勢。請理性娛樂、量力而為。",
           resB: "莊贏", resP: "閒贏", resT: "和局——注金退回",
           nat: "例牌", logBet: "下注", logOn: "押", logWin: "贏", logLose: "輸", logPush: "退注",
           logShoe: "—— 新牌靴 #", logShoeEnd: "—— 本靴結束（切牌卡）——",
@@ -1828,6 +1839,7 @@
 
       function applyLang() {
         document.documentElement.lang = LANG === "zh" ? "zh-Hant" : "en";
+        window.__LAB_LANG = LANG;
         $("lang-en").classList.toggle("on", LANG === "en");
         $("lang-zh").classList.toggle("on", LANG === "zh");
         Array.prototype.forEach.call(document.querySelectorAll("[data-i]"), function (el) {
@@ -1850,7 +1862,7 @@
         renderAll();
       }
       $("lang-en").addEventListener("click", function () { LANG = "en"; applyLang(); });
-      $("lang-zh").addEventListener("click", function () { LANG = "zh"; applyLang(); });
+      $("lang-zh").addEventListener("click", function () { location.href = "tw/" + location.search + location.hash; });
       Array.prototype.forEach.call(document.querySelectorAll("[data-goto]"), function (b) {
         b.addEventListener("click", function () { showPage(b.getAttribute("data-goto")); });
       });
@@ -2384,7 +2396,11 @@
         return br - st.bankroll;
       }
       function runBatch() {
+        if ($("btn-batch").disabled) return;
         var st = settings(), n = Math.min(5000, Math.max(10, parseInt($("in-batch").value, 10) || 200));
+        st.methodLabel = $("sel-method").selectedOptions[0].textContent;
+        st.progLabel = $("sel-prog").selectedOptions[0].textContent;
+        lastBatch = null;
         $("btn-batch").disabled = true; $("batch-out").textContent = t("batchRunning");
         setTimeout(function () {
           var nets = [], i, v, prof = 0, tot = 0, best = -Infinity, worst = Infinity, bust = 0;
@@ -2402,6 +2418,7 @@
               '<a href="https://iamthecasino.com/articles/casino/advantage-plays.html#kelly-engine" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;text-decoration:none">' +
               t("bustCta") + '</a></div>';
           }
+          lastBatch = { nets: nets.slice(), st: st, n: n, prof: prof, bust: bust, best: best, worst: worst, tot: tot };
           $("batch-out").innerHTML = html;
           $("batch-chart").style.display = "block";
           drawHistogram($("batch-chart"), nets);
@@ -2781,6 +2798,8 @@
       $("btn-newshoe").addEventListener("click", function () { stopPlay(); newShoeState(); logLine(t("logShoe") + shoeNo + " —"); renderAll(); });
       $("btn-reset").addEventListener("click", resetSession);
       $("btn-batch").addEventListener("click", runBatch);
+      $("btn-copy-share").addEventListener("click", copyShare);
+      $("btn-png").addEventListener("click", downloadPNG);
       $("sel-method").addEventListener("change", function () {
         tracks = makeTracks(settings().method);
         $("manual-bets").classList.toggle("show", settings().method === "manual"); syncSideBetWrap(); syncSoPanel();
@@ -2900,6 +2919,71 @@
       $("btn-undo").addEventListener("click", undoBet);
       $("btn-rebet").addEventListener("click", rebetBet);
 
+      /* ---------- share / PNG ---------- */
+      var SHARE_KEYS = ["view","method","prog","bankroll","unit","speed","batch"];
+      var sharedParams = LabShare.read(SHARE_KEYS);
+      var lastBatch = null;
+      function shareValues() {
+        return {
+          view: "sim",
+          method: $("sel-method").value,
+          prog: $("sel-prog").value,
+          bankroll: $("in-bankroll").value,
+          unit: $("in-unit").value,
+          speed: $("sel-speed").value,
+          batch: $("in-batch").value
+        };
+      }
+      function copyShare() {
+        LabShare.copyLink($("btn-copy-share"), shareValues(), $("share-note"));
+      }
+      function downloadPNG() {
+        if (!lastBatch) { $("share-note").textContent = LANG === "zh" ? "先跑一次批量，PNG 需要真實結果。" : "Run a batch first — the PNG needs actual results."; return; }
+        var zh = LANG === "zh", b = lastBatch, st = b.st;
+        var rows = [
+          [zh ? "玩法" : "Method", st.methodLabel],
+          [zh ? "進階法" : "Progression", st.progLabel],
+          [zh ? "起始資金" : "Starting bankroll", "$" + st.bankroll],
+          [zh ? "基本注碼" : "Base unit", "$" + st.unit],
+          [zh ? "模擬靴數" : "Shoes simulated", String(b.n)],
+          [zh ? "獲利靴數" : "Profitable shoes", b.prof + " (" + (100 * b.prof / b.n).toFixed(1) + "%)"],
+          [zh ? "爆倉靴數" : "Shoes busted", b.bust + " (" + (100 * b.bust / b.n).toFixed(1) + "%)"],
+          [zh ? "平均每靴" : "Average shoe", "$" + Math.round(b.tot / b.n)],
+          [zh ? "最佳一靴" : "Best shoe", "$" + Math.round(b.best)],
+          [zh ? "最差一靴" : "Worst shoe", "$" + Math.round(b.worst)],
+          [zh ? "全部合計" : "Total", "$" + Math.round(b.tot)]
+        ];
+        LabShare.downloadPNG({
+          title: zh ? "百家樂批量模擬結果" : "Baccarat batch result",
+          subtitle: zh ? "8 副牌 Punto Banco · 設定快照" : "8-deck Punto Banco · settings snapshot",
+          rows: rows, histogram: b.nets, lang: LANG, lab: "Baccarat Lab",
+          filename: "baccarat-batch",
+          note: zh ? "RNG 未設種子：此連結只重現設定，不保證相同結果。" : "RNG is not seeded: this link reproduces settings, not identical outcomes.",
+          noteEl: $("share-note")
+        });
+      }
+      function hydrateShare() {
+        var q = sharedParams;
+        if (!Object.keys(q).length) return;
+        var selects = { method: "sel-method", prog: "sel-prog", speed: "sel-speed" };
+        Object.keys(selects).forEach(function (key) {
+          var input = $(selects[key]);
+          if (Array.from(input.options).some(function (option) { return option.value === q[key]; })) input.value = q[key];
+        });
+        var limits = { bankroll: [100, 1e8], unit: [0, 1e8], batch: [10, 5000] }, validBatch = false;
+        Object.keys(limits).forEach(function (key) {
+          var n = Number(q[key]), bounds = limits[key];
+          if (!q[key] || !Number.isFinite(n) || n < bounds[0] || n > bounds[1]) return;
+          if (key === "batch" && !Number.isInteger(n)) return;
+          $("in-" + key).value = n;
+          if (key === "batch") validBatch = true;
+        });
+        $("sel-method").dispatchEvent(new Event("change"));
+        resetSession();
+        if (q.view === "sim" || validBatch) showPage("sim");
+        $("share-note").textContent = LANG === "zh" ? "已載入分享設定。亂數未設種子，結果不會重現。" : "Loaded shared settings. The RNG is not seeded, so results will vary.";
+        if (validBatch) setTimeout(runBatch, 80);
+      }
       /* ---------- init ---------- */
       buildSideBetGrid();
       buildChipRack();
@@ -2927,6 +3011,7 @@
           showPage("home");
         }
       })();
+      hydrateShare();
     </script>
   </body>
 </html>

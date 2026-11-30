@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>百家樂莊家優勢與抽水規則 — 莊、閒、和 | Baccarat Lab</title>
+<meta name="description" content="精確的百家樂莊家優勢：5% 抽水後莊 1.06%、閒 1.24%、和 14.36%。完整第三張牌補牌表、抽水數學，以及為何和局是桌上最差的注。" />
+<link rel="canonical" href="https://baccarat.iamthecasino.com/tw/guide.html" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="百家樂莊家優勢與抽水規則" />
+<meta property="og:description" content="莊 1.06%、閒 1.24%、和 14.36%——這些數字從哪裡來，以及完整的補牌規則。" />
+<meta property="og:url" content="https://baccarat.iamthecasino.com/tw/guide.html" />
+<meta name="theme-color" content="#0d5c3f" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b1120'/%3E%3Ctext x='50' y='74' font-size='62' text-anchor='middle'%3E%F0%9F%83%8F%3C/text%3E%3C/svg%3E" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "百家樂莊家優勢與佣金規則",
+  "description": "莊、閒、和的精確莊家優勢、5% 佣金數學，以及完整的第三張牌補牌表。",
+  "url": "https://baccarat.iamthecasino.com/tw/guide.html",
+  "author": { "@type": "Organization", "name": "Hedgewiz" },
+  "publisher": { "@type": "Organization", "name": "I Am The Casino", "url": "https://iamthecasino.com/tw/" },
+  "isPartOf": { "@type": "WebApplication", "name": "Baccarat Lab", "url": "https://baccarat.iamthecasino.com/tw/" }
+}
+</script>
+<style>
+  :root{
+    --bg:#0b1120; --surface:#111c2e; --surface2:#16233a; --line:#243552;
+    --ink:#e8eef8; --ink-soft:#94a3b8; --gold:#d4af37; --green:#10b981;
+    --red:#ef4444; --blue:#60a5fa;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--gold)}
+  .wrap{max-width:820px;margin:0 auto;padding:0 20px}
+  header.site{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+  .header-in{max-width:820px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .brand{font-weight:800;font-size:1.1rem;letter-spacing:.02em}
+  .brand .lab{color:var(--gold)}
+  nav.main{display:flex;gap:14px;flex-wrap:wrap;font-size:.9rem}
+  nav.main a{color:var(--ink-soft);text-decoration:none}
+  nav.main a:hover,nav.main a[aria-current]{color:var(--gold)}
+  h1{font-size:2rem;line-height:1.25;margin:32px 0 8px;letter-spacing:-.02em}
+  .lede{color:var(--ink-soft);font-size:1.05rem;margin:0 0 28px}
+  h2{font-size:1.35rem;margin:38px 0 10px;color:var(--gold)}
+  h3{font-size:1.08rem;margin:26px 0 8px}
+  p{margin:0 0 14px}
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.92rem}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+  th{color:var(--ink-soft);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .box{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:16px 18px;margin:20px 0}
+  .box strong{color:var(--gold)}
+  .calc{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86rem;overflow-x:auto;margin:16px 0}
+  .cta{display:inline-block;background:var(--gold);color:#1a1a1a;font-weight:800;padding:12px 20px;border-radius:8px;text-decoration:none;margin:8px 0 4px}
+  footer.site{border-top:1px solid var(--line);margin-top:48px;padding:26px 0 40px;color:var(--ink-soft);font-size:.85rem}
+  footer.site a{color:var(--ink-soft)}
+  .fine{font-size:.78rem;color:var(--ink-soft);opacity:.8;margin-top:12px}
+</style>
+<link rel="alternate" hreflang="en" href="https://baccarat.iamthecasino.com/guide.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://baccarat.iamthecasino.com/tw/guide.html">
+<link rel="alternate" hreflang="x-default" href="https://baccarat.iamthecasino.com/guide.html">
+</head>
+
+<body>
+
+<header class="site">
+  <div class="header-in">
+    <div class="brand">Baccarat <span class="lab">Lab</span></div>
+    <nav class="main">
+      <a href="index.html#sim">模擬器</a>
+      <a href="guide.html" aria-current="page">莊家優勢</a>
+      <a href="sidebets.html">邊注</a>
+      <a href="systems.html">系統</a>
+      <a href="../guide.html" style="margin-left:auto;color:var(--gold);font-weight:700">EN</a>
+    </nav>
+  </div>
+</header>
+
+
+<main class="wrap">
+  <h1>百家樂莊家優勢與抽水規則</h1>
+  <p class="lede">三種注，三種價格。百家樂看起來像丟硬幣，定價也像丟硬幣——但三種注並不平等，差別就在莊注的 5% 抽水。</p>
+
+  <h2>三種注的真實成本</h2>
+  <table>
+    <thead><tr><th>注項</th><th class="num">勝率</th><th class="num">賠率</th><th class="num">莊家優勢</th></tr></thead>
+    <tbody>
+      <tr><td>莊</td><td class="num">45.86%</td><td class="num">0.95 : 1</td><td class="num">1.06%</td></tr>
+      <tr><td>閒</td><td class="num">44.62%</td><td class="num">1 : 1</td><td class="num">1.24%</td></tr>
+      <tr><td>和</td><td class="num">9.52%</td><td class="num">8 : 1</td><td class="num">14.36%</td></tr>
+    </tbody>
+  </table>
+  <p>莊注的勝率高於閒注，但贏的時候只賠 95 美分，而不是完整的一美元。這筆交換讓莊注成為賭場裡最便宜的注——而這不是行銷話術，是你自己就能算出來的算術。</p>
+
+  <div class="calc">莊：0.95 × 0.4586 − 0.4462 = −0.0106 → 1.06% 優勢<br>閒：1.00 × 0.4462 − 0.4586 = −0.0124 → 1.24% 優勢<br>和：8.00 × 0.0952 − 0.9048 = −0.1436 → 14.36% 優勢</div>
+  <p>依牌副數與引用來源不同，閒注的優勢可能寫成 1.22% 或 1.24%，小數四捨五入會有差異。但不變的是排序：莊最便宜，閒只貴一點點，和則是另一種等級的差。</p>
+
+  <h2>為什麼存在 5% 抽水</h2>
+  <p>如果沒有抽水，以 45.86% 的勝率，莊注會讓賭場虧錢——優勢會落在玩家身上。5% 的抽水正好把正負號翻轉，又讓莊注仍是桌上最便宜的選擇。賭場不是大方，他們只是對一個「贏的次數比輸多」的注收費。</p>
+  <p>有些桌子標榜「免抽水」或 EZ Baccarat。天下沒有白吃的午餐：免抽水是靠「和局推注」換來的。在 EZ Baccarat 裡，莊注以三張牌合計 7 點贏時會推注（push），不賠。這條規則的價格約為 <strong>1.02%</strong>，比抽水版的 1.06% 略便宜一點，這正是它受歡迎的原因。但從經濟意義上說，它從來不是真的免抽水，只是把費用換了個位置。</p>
+
+  <div class="box">
+    <strong>經驗法則：</strong>如果你打算長期押莊，EZ Baccarat 的推注規則大約便宜幾個百分點。但如果你押的是閒，這個變體對你毫無幫助。
+  </div>
+
+  <h2>第三張牌補牌表</h2>
+  <p>上面每一個優勢數字，源頭都是固定的補牌規則。桌上沒有人能決定要不要補牌——是牌靴決定的。以下是完整的 Punto Banco 規則。</p>
+
+  <h3>閒家手牌</h3>
+  <table>
+    <thead><tr><th>閒家點數</th><th>動作</th></tr></thead>
+    <tbody>
+      <tr><td>0 – 5</td><td>補一張牌</td></tr>
+      <tr><td>6 – 7</td><td>停牌</td></tr>
+      <tr><td>8 – 9</td><td>天生贏家——雙方都停牌</td></tr>
+    </tbody>
+  </table>
+
+  <h3>莊家手牌</h3>
+  <p>如果閒家停牌，莊家 0–5 點補牌、6–7 點停牌。如果閒家補了第三張牌，莊家的動作取決於自己的點數與閒家第三張牌：</p>
+  <table>
+    <thead><tr><th>莊家點數</th><th>補牌條件</th></tr></thead>
+    <tbody>
+      <tr><td>0 – 2</td><td>一定補牌</td></tr>
+      <tr><td>3</td><td>除非閒家第三張牌是 8，否則補牌</td></tr>
+      <tr><td>4</td><td>閒家第三張牌為 2–7 時補牌</td></tr>
+      <tr><td>5</td><td>閒家第三張牌為 4–7 時補牌</td></tr>
+      <tr><td>6</td><td>閒家第三張牌為 6 或 7 時補牌</td></tr>
+      <tr><td>7</td><td>停牌</td></tr>
+    </tbody>
+  </table>
+  <p>這張表就是整個遊戲。莊家後行動的不對稱，造就了 45.86% 對 44.62% 的差距；而抽水，就是讓這個不對稱難以被利用的成本。</p>
+
+  <h2>為什麼和局是陷阱</h2>
+  <p>和局大約每 9.52% 的手牌發生一次。以 8:1 賠付，公平賠率應該是 8.5:1；只賠 8:1 就留下 14.36% 的優勢。這個注感覺很吸引人，因為它罕見、賠付大——而這正是定價所利用的心理。就算是 9:1 的大方桌子，優勢仍然有 4.84% 對你不利。拿這個數字和莊注的 1.06% 比一比。</p>
+  <p>如果你想知道 14.36% 的優勢在一場 session 裡是什麼感覺，<a href="index.html#sim">模擬器</a> 會在幾百手內讓你看見，而且不用花一毛錢。</p>
+
+  <h2>優勢沒有告訴你的事</h2>
+  <p>莊家優勢是長期平均。單一場 session 的變異數很大，1.06% 的優勢在 40 手裡可能看起來像 30% 的優勢，正反都有可能。這不是數學的缺陷——這正是數學重要的原因。只有累積足夠多手牌，優勢才會留下來。</p>
+  <p>沒有任何下注法、連莊連閒或路單模式能改變這些數字。牌靴沒有記憶。真正改變結果的是你的注碼大小相對於賭本的比例，而那有另一套自己的算術。</p>
+
+  <a class="cta" href="index.html">跑一場八副牌模擬器 →</a>
+  <p class="fine">僅供教育分析。沒有任何系統能改變這三種注的莊家優勢。莊 1.06%、閒 1.24%、和 14.36% 皆為八副牌、標準 5% 抽水的數字。</p>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Baccarat Lab 是 <a href="https://iamthecasino.com/tw/">I Am The Casino</a> 網絡的一員。更多實驗室：<a href="https://craps.iamthecasino.com/tw/">Craps Lab</a> · <a href="https://blackjack.iamthecasino.com/tw/">Blackjack Lab</a> · <a href="https://roulette.iamthecasino.com/tw/">Roulette Lab</a> · <a href="https://videopoker.iamthecasino.com/tw/">Video Poker Lab</a> · <a href="https://slots.iamthecasino.com/tw/">Slots Lab</a></p>
+    <p class="fine">© 2026 Hedgewiz。請只用輸得起的錢遊玩。</p>
+  </div>
+</footer>
+
+</body>
+</html>
